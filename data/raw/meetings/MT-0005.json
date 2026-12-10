@@ -1,0 +1,53 @@
+{
+  "meeting_id": "MT-0005",
+  "title": "Northwind - Analytics add-on scoping",
+  "start_time": "2026-11-04T13:00:00Z",
+  "end_time": "2026-11-04T13:30:00Z",
+  "source_tool": "circleback",
+  "attendees": [
+    {
+      "name": "Bob Chen",
+      "email": "bob.chen@yourco.example"
+    },
+    {
+      "name": "Lena Fischer",
+      "email": "lena.fischer@northwind.example"
+    },
+    {
+      "name": "Tom Becker",
+      "email": "tom.becker@northwind.example"
+    }
+  ],
+  "transcript": [
+    {
+      "speaker": "Bob Chen",
+      "start_sec": 5,
+      "text": "Thanks for joining. Lena Fischer, I understand finance wants a quote under $60k for the analytics add-on."
+    },
+    {
+      "speaker": "Lena Fischer",
+      "start_sec": 18,
+      "text": "Yes, and we need it for the Q1 budget. Can you cover dashboards for fleet utilization and fuel cost?"
+    },
+    {
+      "speaker": "Bob Chen",
+      "start_sec": 40,
+      "text": "Yes, both are in the standard package. Custom reports would be extra."
+    },
+    {
+      "speaker": "Tom Becker",
+      "start_sec": 62,
+      "text": "We're also standing up our own data warehouse next year, so an export option matters to us."
+    },
+    {
+      "speaker": "Bob Chen",
+      "start_sec": 80,
+      "text": "We support scheduled exports to Snowflake and S3. I'll include that in the proposal."
+    },
+    {
+      "speaker": "Lena Fischer",
+      "start_sec": 100,
+      "text": "Great. Please send the quote by the end of next week."
+    }
+  ]
+}

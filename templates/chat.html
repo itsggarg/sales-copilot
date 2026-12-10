@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ conversation.title }} · Sales Copilot</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='chat.css') }}">
+</head>
+<body class="app-page">
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('index') }}">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span>Sales Copilot</span>
+    </a>
+    <form method="post" action="{{ url_for('new_chat') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="new-chat-button" type="submit">
+        <span class="plus-icon" aria-hidden="true">+</span>
+        <span class="button-label">New chat</span>
+      </button>
+    </form>
+    <p class="sidebar-heading">YOUR CONVERSATIONS</p>
+    <nav class="conversation-list" aria-label="Conversation history">
+      {% for item in conversations %}
+        <a
+          class="conversation-link{% if item.conversation_id == conversation.conversation_id %} active{% endif %}"
+          href="{{ url_for('open_chat', conversation_id=item.conversation_id) }}"
+          title="{{ item.title }}"
+        >{{ item.title }}</a>
+      {% else %}
+        <p class="muted sidebar-empty">Your conversations will appear here.</p>
+      {% endfor %}
+    </nav>
+    <div class="sidebar-user">
+      <div class="avatar">{{ user.name[:1] }}</div>
+      <div class="user-details">
+        <strong>{{ user.name }}</strong>
+        <span>{{ user.user_id }}</span>
+      </div>
+      <form method="post" action="{{ url_for('logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="icon-button" type="submit" title="Sign out" aria-label="Sign out">↗</button>
+      </form>
+    </div>
+  </aside>
+
+  <main class="chat-main">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">PRIVATE WORKSPACE</p>
+        <h1>{{ conversation.title }}</h1>
+      </div>
+      <span class="session-badge"><span aria-hidden="true"></span> {{ user.name }}</span>
+    </header>
+
+    <section
+      class="messages"
+      id="messages"
+      data-user-name="{{ user.name }}"
+      data-user-initial="{{ user.name[:1] }}"
+      aria-label="Conversation messages"
+      aria-live="polite"
+    >
+      {% if not messages %}
+        <div class="welcome">
+          <div class="welcome-icon" aria-hidden="true">✦</div>
+          <p class="eyebrow">YOUR SALES COPILOT</p>
+          <h2>What would you like to work on?</h2>
+          <p class="muted">Ask about your accounts, opportunities, emails, or meetings.</p>
+        </div>
+      {% endif %}
+      {% for message in messages %}
+        <article class="message-row {{ message.role }}">
+          <div class="message-avatar" aria-hidden="true">
+            {% if message.role == "user" %}{{ user.name[:1] }}{% else %}S{% endif %}
+          </div>
+          <div class="message-body">
+            <p class="message-author">
+              {% if message.role == "user" %}{{ user.name }}{% else %}Sales Copilot{% endif %}
+            </p>
+            <div class="message-content{% if message.role == 'assistant' %} assistant-content{% endif %}">{% if message.role == "assistant" %}{{ message.content|markdown }}{% else %}{{ message.content }}{% endif %}</div>
+          </div>
+        </article>
+      {% endfor %}
+    </section>
+
+    <footer class="composer-wrap">
+      {% with notices = get_flashed_messages(with_categories=true) %}
+        {% for category, notice in notices %}
+          <p class="flash {{ category }}" role="status">{{ notice }}</p>
+        {% endfor %}
+      {% endwith %}
+      <form method="post" action="{{ url_for('send_message') }}" class="composer" id="composer">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label for="message" class="visually-hidden">Your message</label>
+        <textarea
+          id="message"
+          name="message"
+          maxlength="{{ config.MAX_CHAT_MESSAGE_CHARS }}"
+          rows="2"
+          placeholder="Ask a question about your sales data..."
+          required
+        ></textarea>
+        <button type="submit" class="send-button" id="send-button" aria-label="Send message">
+          <span class="send-arrow" aria-hidden="true">↑</span>
+          <span class="send-spinner" aria-hidden="true" hidden></span>
+        </button>
+      </form>
+      <p class="visually-hidden" id="chat-status" role="status" aria-live="polite"></p>
+      <p class="composer-caption">Your conversation is saved privately to your account.</p>
+    </footer>
+  </main>
+  <script src="{{ url_for('static', filename='chat.js') }}" defer></script>
+</body>
+</html>

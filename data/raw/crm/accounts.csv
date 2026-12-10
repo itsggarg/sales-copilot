@@ -1,0 +1,16 @@
+account_id,name,domain,industry,owner_user_id,created_date
+ACC-001,Figma Inc.,figma.example,Design Software,alice,2026-01-12
+ACC-002,Allied Corp,alliedcorp.example,Manufacturing,alice,2026-02-03
+ACC-003,Northwind Traders,northwind.example,Logistics,bob,2026-02-20
+ACC-004,Alder Robotics,alderrobotics.example,Industrial Automation,maya,2026-02-10
+ACC-005,LumenGrid Energy,lumengrid.example,Renewable Energy,devin,2026-03-05
+ACC-006,Harborstone Health,harborstonehealth.example,Healthcare Services,nia,2026-03-22
+ACC-007,Northstar Freight,northstarfreight.example,Logistics,luis,2026-04-04
+ACC-008,Juniper Ledger,juniperledger.example,Financial Services,ava,2026-04-19
+ACC-009,Asterion Biologics,asterionbio.example,Biotechnology,ethan,2026-05-06
+ACC-010,VellumWorks Publishing,vellumworks.example,Digital Publishing,priya,2026-05-25
+ACC-011,Kitebridge Learning,kitebridgelearn.example,Education Technology,theo,2026-06-11
+ACC-012,Solace Hospitality Group,solacehospitality.example,Hospitality,zuri,2026-06-29
+ACC-013,Redwood Circular Materials,redwoodcircular.example,Materials and Recycling,noah,2026-07-14
+ACC-014,Mosaic Retail Labs,mosaicretail.example,Retail,leila,2026-08-02
+ACC-015,Peregrine Aerospace,peregrineaero.example,Aerospace Manufacturing,arjun,2026-08-21

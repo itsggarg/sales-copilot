@@ -1,0 +1,54 @@
+{
+  "meeting_id": "MT-0007",
+  "title": "Alder Robotics - pilot and decision checkpoint",
+  "start_time": "2026-04-05T15:00:00Z",
+  "end_time": "2026-04-05T15:45:00Z",
+  "source_tool": "meet",
+  "attendees": [
+    {
+      "name": "Maya Patel",
+      "email": "maya.patel@yourco.example"
+    },
+    {
+      "name": "Elena Park",
+      "email": "elena.park@alderrobotics.example"
+    },
+    {
+      "name": "Gabriel Ortiz",
+      "email": "gabriel.ortiz@alderrobotics.example"
+    }
+  ],
+  "summary": "The checkpoint reviewed validation, data owners, and the decision path. The first workstream is approved; the kickoff plan must track cut emergency downtime by at least 18 percent without adding technician on-call hours.",
+  "transcript": [
+    {
+      "speaker": "Maya Patel",
+      "start_sec": 8,
+      "text": "Today let's focus on how to reduce unplanned line stoppages across three assembly sites and agree on a useful first result."
+    },
+    {
+      "speaker": "Elena Park",
+      "start_sec": 34,
+      "text": "The measure is cut emergency downtime by at least 18 percent without adding technician on-call hours. The current obstacle is that maintenance leads need to understand why an alert fired before changing production schedules."
+    },
+    {
+      "speaker": "Gabriel Ortiz",
+      "start_sec": 78,
+      "text": "We need to validate read-only vibration and temperature feeds from mixed-vendor PLCs. We also need to account for the spring shutdown window is short and cannot absorb a long connector deployment."
+    },
+    {
+      "speaker": "Maya Patel",
+      "start_sec": 126,
+      "text": "Test one read-only line feed, compare alerts with work orders, and review false positives before expansion."
+    },
+    {
+      "speaker": "Elena Park",
+      "start_sec": 184,
+      "text": "Keep the evaluation narrow and show the evidence behind each result for Predictive Maintenance Rollout."
+    },
+    {
+      "speaker": "Maya Patel",
+      "start_sec": 228,
+      "text": "The first workstream is approved; the kickoff plan must track cut emergency downtime by at least 18 percent without adding technician on-call hours."
+    }
+  ]
+}

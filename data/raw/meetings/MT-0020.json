@@ -1,0 +1,54 @@
+{
+  "meeting_id": "MT-0020",
+  "title": "Kitebridge Learning - Student Success Analytics discovery",
+  "start_time": "2026-06-25T15:00:00Z",
+  "end_time": "2026-06-25T15:45:00Z",
+  "source_tool": "zoom",
+  "attendees": [
+    {
+      "name": "Theo Ward",
+      "email": "theo.ward@yourco.example"
+    },
+    {
+      "name": "Isabel Torres",
+      "email": "isabel.torres@kitebridgelearn.example"
+    },
+    {
+      "name": "Peter Lawson",
+      "email": "peter.lawson@kitebridgelearn.example"
+    }
+  ],
+  "summary": "The group mapped how to identify learners who need support before they miss a term milestone. Isabel Torres emphasized the measure: route timely outreach to advisors while showing the reason for each alert. Peter Lawson requested review of course activity from the LMS and enrollment status from the student system and raised this risk: student privacy review and opt-in requirements must be settled before records are joined. The team agreed to define a bounded pilot.",
+  "transcript": [
+    {
+      "speaker": "Theo Ward",
+      "start_sec": 8,
+      "text": "Today let's focus on how to identify learners who need support before they miss a term milestone and agree on a useful first result."
+    },
+    {
+      "speaker": "Isabel Torres",
+      "start_sec": 34,
+      "text": "The measure is route timely outreach to advisors while showing the reason for each alert. The current obstacle is that faculty want useful signals without replacing their professional judgment."
+    },
+    {
+      "speaker": "Peter Lawson",
+      "start_sec": 78,
+      "text": "We need to validate course activity from the LMS and enrollment status from the student system. We also need to account for student privacy review and opt-in requirements must be settled before records are joined."
+    },
+    {
+      "speaker": "Theo Ward",
+      "start_sec": 126,
+      "text": "Start with one advising cohort and show contributing course events instead of an opaque score."
+    },
+    {
+      "speaker": "Isabel Torres",
+      "start_sec": 184,
+      "text": "Keep the evaluation narrow and show the evidence behind each result for Student Success Analytics."
+    },
+    {
+      "speaker": "Theo Ward",
+      "start_sec": 228,
+      "text": "We will document a small pilot that tests whether we can route timely outreach to advisors while showing the reason for each alert."
+    }
+  ]
+}

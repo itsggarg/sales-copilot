@@ -1,0 +1,54 @@
+{
+  "meeting_id": "MT-0015",
+  "title": "Juniper Ledger - pilot and decision checkpoint",
+  "start_time": "2026-06-12T15:00:00Z",
+  "end_time": "2026-06-12T15:45:00Z",
+  "source_tool": "meet",
+  "attendees": [
+    {
+      "name": "Ava Kim",
+      "email": "ava.kim@yourco.example"
+    },
+    {
+      "name": "Olivia Grant",
+      "email": "olivia.grant@juniperledger.example"
+    },
+    {
+      "name": "Adrian Cole",
+      "email": "adrian.cole@juniperledger.example"
+    }
+  ],
+  "summary": "The checkpoint reviewed validation, data owners, and the decision path. The first workstream remains proposal; the unresolved point is reviewers need an explanation they can include in a case file, not just a risk score.",
+  "transcript": [
+    {
+      "speaker": "Ava Kim",
+      "start_sec": 8,
+      "text": "Today let's focus on how to reduce manual review of small-business payments and agree on a useful first result."
+    },
+    {
+      "speaker": "Olivia Grant",
+      "start_sec": 34,
+      "text": "The measure is reduce unnecessary manual reviews while maintaining the current fraud-loss threshold. The current obstacle is that reviewers need an explanation they can include in a case file, not just a risk score."
+    },
+    {
+      "speaker": "Adrian Cole",
+      "start_sec": 78,
+      "text": "We need to validate case-management queues and read-only transaction attributes from core banking APIs. We also need to account for model governance requires repeatable explanations and an auditable override history."
+    },
+    {
+      "speaker": "Ava Kim",
+      "start_sec": 126,
+      "text": "Run the first evaluation in shadow mode; no transaction will be automatically held or released."
+    },
+    {
+      "speaker": "Olivia Grant",
+      "start_sec": 184,
+      "text": "Keep the evaluation narrow and show the evidence behind each result for Fraud Signals Platform."
+    },
+    {
+      "speaker": "Ava Kim",
+      "start_sec": 228,
+      "text": "The first workstream remains proposal; the unresolved point is reviewers need an explanation they can include in a case file, not just a risk score."
+    }
+  ]
+}

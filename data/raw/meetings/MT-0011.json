@@ -1,0 +1,54 @@
+{
+  "meeting_id": "MT-0011",
+  "title": "Harborstone Health - pilot and decision checkpoint",
+  "start_time": "2026-05-15T15:00:00Z",
+  "end_time": "2026-05-15T15:45:00Z",
+  "source_tool": "meet",
+  "attendees": [
+    {
+      "name": "Nia Foster",
+      "email": "nia.foster@yourco.example"
+    },
+    {
+      "name": "Sonia Patel",
+      "email": "sonia.patel@harborstonehealth.example"
+    },
+    {
+      "name": "Elliot Walker",
+      "email": "elliot.walker@harborstonehealth.example"
+    }
+  ],
+  "summary": "The checkpoint reviewed validation, data owners, and the decision path. The first workstream is approved; the kickoff plan must track reduce referral backlog age with a clear audit trail for status changes.",
+  "transcript": [
+    {
+      "speaker": "Nia Foster",
+      "start_sec": 8,
+      "text": "Today let's focus on how to shorten referral processing across outpatient clinics and agree on a useful first result."
+    },
+    {
+      "speaker": "Sonia Patel",
+      "start_sec": 34,
+      "text": "The measure is reduce referral backlog age with a clear audit trail for status changes. The current obstacle is that clinic coordinators cannot take on another queue unless it removes manual steps."
+    },
+    {
+      "speaker": "Elliot Walker",
+      "start_sec": 78,
+      "text": "We need to validate FHIR referral events and appointment status from the existing EHR. We also need to account for clinical validation and interface testing must fit the change-control calendar."
+    },
+    {
+      "speaker": "Nia Foster",
+      "start_sec": 126,
+      "text": "Demonstrate with synthetic records, then test minimal referral-status fields in the approved environment."
+    },
+    {
+      "speaker": "Sonia Patel",
+      "start_sec": 184,
+      "text": "Keep the evaluation narrow and show the evidence behind each result for Care Operations Analytics."
+    },
+    {
+      "speaker": "Nia Foster",
+      "start_sec": 228,
+      "text": "The first workstream is approved; the kickoff plan must track reduce referral backlog age with a clear audit trail for status changes."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+.env
+.env.*
+data/store/*
+!data/store/.gitkeep
+.pytest_cache/
+__pycache__/
+*.pyc
+.venv/
+.mypy_cache/
+.ruff_cache/
+.coverage
+build/
+dist/
+*.egg-info/
+*.log
+.DS_Store
+Thumbs.db

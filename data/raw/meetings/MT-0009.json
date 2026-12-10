@@ -1,0 +1,54 @@
+{
+  "meeting_id": "MT-0009",
+  "title": "LumenGrid Energy - pilot and decision checkpoint",
+  "start_time": "2026-04-28T15:00:00Z",
+  "end_time": "2026-04-28T15:45:00Z",
+  "source_tool": "teams",
+  "attendees": [
+    {
+      "name": "Devin Brooks",
+      "email": "devin.brooks@yourco.example"
+    },
+    {
+      "name": "Nadia Shah",
+      "email": "nadia.shah@lumengrid.example"
+    },
+    {
+      "name": "Omar Bennett",
+      "email": "omar.bennett@lumengrid.example"
+    }
+  ],
+  "summary": "The checkpoint reviewed validation, data owners, and the decision path. The first workstream is paused because of regional data-residency review; the second opportunity remains separate.",
+  "transcript": [
+    {
+      "speaker": "Devin Brooks",
+      "start_sec": 8,
+      "text": "Today let's focus on how to improve day-ahead forecasts across twelve solar sites and agree on a useful first result."
+    },
+    {
+      "speaker": "Nadia Shah",
+      "start_sec": 34,
+      "text": "The measure is lower avoidable curtailment while showing forecast error by site and weather condition. The current obstacle is that finance needs a payback case that accounts for seasonal forecast error by site."
+    },
+    {
+      "speaker": "Omar Bennett",
+      "start_sec": 78,
+      "text": "We need to validate inverter telemetry joined with weather observations and curtailment schedules. We also need to account for regional data-residency rules require operations feeds to remain in an approved region."
+    },
+    {
+      "speaker": "Devin Brooks",
+      "start_sec": 126,
+      "text": "Backtest site-level forecasts and have operations review inverter mappings before importing production data."
+    },
+    {
+      "speaker": "Nadia Shah",
+      "start_sec": 184,
+      "text": "Keep the evaluation narrow and show the evidence behind each result for Grid Forecasting Pilot."
+    },
+    {
+      "speaker": "Devin Brooks",
+      "start_sec": 228,
+      "text": "The first workstream is paused because of regional data-residency review; the second opportunity remains separate."
+    }
+  ]
+}

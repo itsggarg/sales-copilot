@@ -1,0 +1,54 @@
+{
+  "meeting_id": "MT-0016",
+  "title": "Asterion Biologics - Research Data Hub discovery",
+  "start_time": "2026-05-20T15:00:00Z",
+  "end_time": "2026-05-20T15:45:00Z",
+  "source_tool": "zoom",
+  "attendees": [
+    {
+      "name": "Ethan Ross",
+      "email": "ethan.ross@yourco.example"
+    },
+    {
+      "name": "Helena Brooks",
+      "email": "helena.brooks@asterionbio.example"
+    },
+    {
+      "name": "Victor Chen",
+      "email": "victor.chen@asterionbio.example"
+    }
+  ],
+  "summary": "The group mapped how to connect assay results with batch observations for faster research review. Helena Brooks emphasized the measure: find a complete sample-to-result history without reconciling instrument files by hand. Victor Chen requested review of instrument exports mapped to the LIMS and a controlled vocabulary and raised this risk: validation documentation and change control extend beyond the current program window. The team agreed to define a bounded pilot.",
+  "transcript": [
+    {
+      "speaker": "Ethan Ross",
+      "start_sec": 8,
+      "text": "Today let's focus on how to connect assay results with batch observations for faster research review and agree on a useful first result."
+    },
+    {
+      "speaker": "Helena Brooks",
+      "start_sec": 34,
+      "text": "The measure is find a complete sample-to-result history without reconciling instrument files by hand. The current obstacle is that scientists need sample lineage and an audit note for every transformed value."
+    },
+    {
+      "speaker": "Victor Chen",
+      "start_sec": 78,
+      "text": "We need to validate instrument exports mapped to the LIMS and a controlled vocabulary. We also need to account for validation documentation and change control extend beyond the current program window."
+    },
+    {
+      "speaker": "Ethan Ross",
+      "start_sec": 126,
+      "text": "Map one assay format first and retain original file references beside normalized values."
+    },
+    {
+      "speaker": "Helena Brooks",
+      "start_sec": 184,
+      "text": "Keep the evaluation narrow and show the evidence behind each result for Research Data Hub."
+    },
+    {
+      "speaker": "Ethan Ross",
+      "start_sec": 228,
+      "text": "We will document a small pilot that tests whether we can find a complete sample-to-result history without reconciling instrument files by hand."
+    }
+  ]
+}

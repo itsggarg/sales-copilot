@@ -1,0 +1,68 @@
+{
+  "meeting_id": "MT-0003",
+  "title": "Allied Corp - Plant Analytics contract and integration call",
+  "start_time": "2026-10-14T14:00:00Z",
+  "end_time": "2026-10-14T14:50:00Z",
+  "source_tool": "fireflies",
+  "attendees": [
+    {
+      "name": "Alice Morgan",
+      "email": "alice.morgan@yourco.example"
+    },
+    {
+      "name": "Marcus Hill",
+      "email": "marcus.hill@alliedcorp.example"
+    },
+    {
+      "name": "Sofia Reyes",
+      "email": "sofia.reyes@alliedcorp.example"
+    },
+    {
+      "name": "Raj Patel",
+      "email": "raj.patel@alliedcorp.example"
+    }
+  ],
+  "summary": "Allied reviewed the Plant Analytics MSA and integration needs. Customer requires SAP integration within the quoted price and an on-prem option for air-gapped plants. Target signature is mid-December.",
+  "transcript": [
+    {
+      "speaker": "Alice Morgan",
+      "start_sec": 6,
+      "text": "Thanks everyone. Let's cover the MSA comments first and then the integration requirements."
+    },
+    {
+      "speaker": "Raj Patel",
+      "start_sec": 20,
+      "text": "Legal has two main comments: the liability cap and the data retention clause. We'll send redlines by Friday."
+    },
+    {
+      "speaker": "Marcus Hill",
+      "start_sec": 45,
+      "text": "My priority is the SAP integration. It has to be part of the $320k, not a separate services fee."
+    },
+    {
+      "speaker": "Alice Morgan",
+      "start_sec": 62,
+      "text": "I'll take that back to our solutions team and confirm this week."
+    },
+    {
+      "speaker": "Sofia Reyes",
+      "start_sec": 85,
+      "text": "Two of our plants are air-gapped. We need an on-prem connector or a way to batch upload data."
+    },
+    {
+      "speaker": "Alice Morgan",
+      "start_sec": 104,
+      "text": "We have a batch export option today and an on-prem connector on the roadmap. I'll get you specifics."
+    },
+    {
+      "speaker": "Marcus Hill",
+      "start_sec": 130,
+      "text": "We want to sign by December 20th. If the SAP and on-prem answers are good, I don't see other blockers."
+    },
+    {
+      "speaker": "Alice Morgan",
+      "start_sec": 150,
+      "text": "Understood. I'll send a written summary of next steps tomorrow."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+opportunity_id,account_id,primary_contact_id,name,amount,currency,stage,created_date,close_date,last_modified,owner_user_id,loss_reason
+OPP-001,ACC-001,CON-001,Enterprise Q4,500000,USD,Closed Lost,2026-07-15,2026-10-05,2026-10-05T16:20:00Z,alice,Budget
+OPP-002,ACC-001,CON-002,Design Ops Pilot,40000,USD,Closed Won,2026-03-10,2026-05-20,2026-05-20T12:00:00Z,alice,
+OPP-003,ACC-002,CON-003,Plant Analytics Rollout,320000,USD,Negotiation,2026-08-01,2026-12-20,2026-10-21T09:40:00Z,alice,
+OPP-004,ACC-002,CON-004,Support Renewal 2026,85000,USD,Closed Won,2026-04-02,2026-06-30,2026-06-30T17:05:00Z,alice,
+OPP-005,ACC-003,CON-005,Fleet Optimization,210000,USD,Closed Lost,2026-06-05,2026-09-18,2026-09-18T15:30:00Z,bob,Competitor
+OPP-006,ACC-003,CON-006,Analytics Add-on,60000,USD,Proposal,2026-10-12,2027-01-31,2026-11-04T14:10:00Z,bob,
+OPP-007,ACC-004,CON-007,Predictive Maintenance Rollout,285000,USD,Closed Won,2026-02-13,2026-04-21,2026-04-21T16:20:00Z,maya,
+OPP-008,ACC-004,CON-008,Controls Telemetry Extension,74000,USD,Negotiation,2026-02-18,2026-07-05,2026-04-19T16:20:00Z,maya,
+OPP-009,ACC-005,CON-009,Grid Forecasting Pilot,195000,USD,Closed Lost,2026-03-08,2026-05-14,2026-05-14T16:20:00Z,devin,regional data-residency review
+OPP-010,ACC-005,CON-010,Storage Dispatch Expansion,126000,USD,Proposal,2026-03-13,2026-07-01,2026-05-12T16:20:00Z,devin,
+OPP-011,ACC-006,CON-011,Care Operations Analytics,420000,USD,Closed Won,2026-03-25,2026-05-31,2026-05-31T16:20:00Z,nia,
+OPP-012,ACC-006,CON-012,Clinical Data Exchange,180000,USD,Closed Lost,2026-03-30,2026-05-31,2026-05-31T16:20:00Z,nia,EHR interface delivery window
+OPP-013,ACC-007,CON-013,Route Visibility Program,310000,USD,Negotiation,2026-04-07,2026-08-27,2026-06-11T16:20:00Z,luis,
+OPP-014,ACC-007,CON-014,Carrier Portal Pilot,56000,USD,Prospecting,2026-04-12,2026-06-21,2026-06-11T16:20:00Z,luis,
+OPP-015,ACC-008,CON-015,Fraud Signals Platform,265000,USD,Proposal,2026-04-22,2026-08-15,2026-06-26T16:20:00Z,ava,
+OPP-016,ACC-008,CON-016,Compliance Analytics Renewal,91000,USD,Closed Won,2026-04-27,2026-06-28,2026-06-28T16:20:00Z,ava,
+OPP-017,ACC-009,CON-017,Research Data Hub,375000,USD,Closed Lost,2026-05-09,2026-07-15,2026-07-15T16:20:00Z,ethan,validation workload
+OPP-018,ACC-009,CON-018,Lab Instrument Connector,48000,USD,Qualification,2026-05-14,2026-08-04,2026-07-13T16:20:00Z,ethan,
+OPP-019,ACC-010,CON-019,Content Workflow Modernization,230000,USD,Negotiation,2026-05-28,2026-10-17,2026-08-01T16:20:00Z,priya,
+OPP-020,ACC-010,CON-020,Rights Metadata Cleanup,68000,USD,Closed Won,2026-06-02,2026-08-03,2026-08-03T16:20:00Z,priya,
+OPP-021,ACC-011,CON-021,Student Success Analytics,154000,USD,Proposal,2026-06-14,2026-10-07,2026-08-18T16:20:00Z,theo,
+OPP-022,ACC-011,CON-022,Faculty Insights Pilot,38000,USD,Closed Lost,2026-06-19,2026-08-20,2026-08-20T16:20:00Z,theo,budget reassigned to accessibility work
+OPP-023,ACC-012,CON-023,Guest Experience Platform,292000,USD,Closed Won,2026-07-02,2026-09-07,2026-09-07T16:20:00Z,zuri,
+OPP-024,ACC-012,CON-024,Property Forecasting,113000,USD,Negotiation,2026-07-07,2026-11-21,2026-09-05T16:20:00Z,zuri,
+OPP-025,ACC-013,CON-025,Traceability Network,340000,EUR,Negotiation,2026-07-17,2026-12-06,2026-09-20T16:20:00Z,noah,
+OPP-026,ACC-013,CON-026,Circularity Reporting Pilot,83000,EUR,Closed Won,2026-07-22,2026-09-22,2026-09-22T16:20:00Z,noah,
+OPP-027,ACC-014,CON-027,Demand Planning Suite,218000,USD,Proposal,2026-08-05,2026-11-28,2026-10-09T16:20:00Z,leila,
+OPP-028,ACC-014,CON-028,Store Operations Insights,79000,USD,Closed Won,2026-08-10,2026-10-11,2026-10-11T16:20:00Z,leila,
+OPP-029,ACC-015,CON-029,Supplier Risk Intelligence,485000,USD,Negotiation,2026-08-24,2027-01-13,2026-10-28T16:20:00Z,arjun,
+OPP-030,ACC-015,CON-030,Maintenance Readiness Pilot,126000,USD,Closed Lost,2026-08-29,2026-10-30,2026-10-30T16:20:00Z,arjun,export-control review extended beyond program window

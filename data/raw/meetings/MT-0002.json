@@ -1,0 +1,59 @@
+{
+  "meeting_id": "MT-0002",
+  "title": "Figma Inc. - Q4 final check-in",
+  "start_time": "2026-10-01T16:00:00Z",
+  "end_time": "2026-10-01T16:25:00Z",
+  "source_tool": "circleback",
+  "attendees": [
+    {
+      "name": "Alice Morgan",
+      "email": "alice.morgan@yourco.example"
+    },
+    {
+      "name": "Jordan Blake",
+      "email": "jordan.blake@figma.example"
+    }
+  ],
+  "transcript": [
+    {
+      "speaker": "Alice Morgan",
+      "start_sec": 4,
+      "text": "Jordan Blake, thanks for making time. Where did things land with your CFO on the phased proposal?"
+    },
+    {
+      "speaker": "Jordan Blake",
+      "start_sec": 15,
+      "text": "Not great, to be honest. The CFO flagged that discretionary software spend is under review for the rest of the year."
+    },
+    {
+      "speaker": "Alice Morgan",
+      "start_sec": 32,
+      "text": "Even the $210k first phase?"
+    },
+    {
+      "speaker": "Jordan Blake",
+      "start_sec": 41,
+      "text": "Even that. I'm still pushing, but I wouldn't count on a signature this quarter."
+    },
+    {
+      "speaker": "Alice Morgan",
+      "start_sec": 58,
+      "text": "And the security review, where is that?"
+    },
+    {
+      "speaker": "Jordan Blake",
+      "start_sec": 66,
+      "text": "Still in the queue. Priya Nair says it won't be finished before the freeze either, so the two issues are stacking up."
+    },
+    {
+      "speaker": "Alice Morgan",
+      "start_sec": 90,
+      "text": "If we scoped it smaller, say 100 seats, would that fit under the threshold that doesn't need CFO approval?"
+    },
+    {
+      "speaker": "Jordan Blake",
+      "start_sec": 104,
+      "text": "Possibly, but that's a different opportunity. Give me a few days and I'll tell you where we are."
+    }
+  ]
+}

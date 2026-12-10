@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · Sales Copilot</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='chat.css') }}">
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <div class="brand-mark" aria-hidden="true">S</div>
+    <p class="eyebrow">SALES COPILOT</p>
+    <h1>Welcome back</h1>
+    <p class="muted">Sign in to open your private sales conversation.</p>
+    {% if error %}
+      <p class="alert" role="alert">{{ error }}</p>
+    {% endif %}
+    <form method="post" action="{{ url_for('login') }}" class="login-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label for="user_id">User ID</label>
+      <input id="user_id" name="user_id" autocomplete="username" required autofocus>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <button type="submit" class="primary-button">Sign in</button>
+    </form>
+    <p class="login-note">Local demo: each sample user's password is the same as their user ID.</p>
+  </main>
+</body>
+</html>

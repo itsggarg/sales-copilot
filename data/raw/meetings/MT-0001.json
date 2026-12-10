@@ -1,0 +1,84 @@
+{
+  "meeting_id": "MT-0001",
+  "title": "Figma - Enterprise Q4 review",
+  "start_time": "2026-09-20T15:00:00Z",
+  "end_time": "2026-09-20T15:45:00Z",
+  "source_tool": "fireflies",
+  "attendees": [
+    {
+      "name": "Alice Morgan",
+      "email": "alice.morgan@yourco.example"
+    },
+    {
+      "name": "Jordan Blake",
+      "email": "jordan.blake@figma.example"
+    },
+    {
+      "name": "Priya Nair",
+      "email": "priya.nair@figma.example"
+    }
+  ],
+  "summary": "Discussed pricing and security review for Enterprise Q4. Customer said the quote exceeds their budget (about a $350k ceiling), asked about a phased rollout, and noted procurement cannot sign until the security review is complete. Risk of a year-end spending freeze was raised.",
+  "transcript": [
+    {
+      "speaker": "Alice Morgan",
+      "start_sec": 5,
+      "text": "Thanks for joining, Jordan Blake and Priya Nair. I'd like to use today to go through the Enterprise Q4 quote and the open items."
+    },
+    {
+      "speaker": "Jordan Blake",
+      "start_sec": 18,
+      "text": "Sure. Honestly, the pricing is above what we budgeted. Finance gave us a ceiling around $350k for this fiscal year."
+    },
+    {
+      "speaker": "Alice Morgan",
+      "start_sec": 34,
+      "text": "Understood. What's driving the gap, the seat count or the premium support tier?"
+    },
+    {
+      "speaker": "Jordan Blake",
+      "start_sec": 47,
+      "text": "Mostly the support tier and the analytics module. We'd probably start with fewer seats if we could."
+    },
+    {
+      "speaker": "Priya Nair",
+      "start_sec": 70,
+      "text": "From procurement's side, we also can't sign anything until our security team finishes its review. That usually takes three to four weeks."
+    },
+    {
+      "speaker": "Alice Morgan",
+      "start_sec": 92,
+      "text": "We can send the SOC 2 Type II report and complete the questionnaire this week. Would a phased rollout help with the budget?"
+    },
+    {
+      "speaker": "Jordan Blake",
+      "start_sec": 110,
+      "text": "A phased rollout could work. Phase one would need to land at around two hundred thousand, and I'd need to take it to our CFO."
+    },
+    {
+      "speaker": "Priya Nair",
+      "start_sec": 135,
+      "text": "Data residency is another item. Our EU engineering team requires data to stay in the EU region."
+    },
+    {
+      "speaker": "Alice Morgan",
+      "start_sec": 155,
+      "text": "We offer an EU region. I'll confirm the details in writing along with the security documents."
+    },
+    {
+      "speaker": "Jordan Blake",
+      "start_sec": 178,
+      "text": "Good. I'll be candid, I'm worried about timing. If the CFO review slips, we may run into the year-end spending freeze."
+    },
+    {
+      "speaker": "Alice Morgan",
+      "start_sec": 200,
+      "text": "Let's aim to get you a phased proposal by end of week so there's time before then."
+    },
+    {
+      "speaker": "Jordan Blake",
+      "start_sec": 220,
+      "text": "That works. Let's reconnect after I've talked to finance."
+    }
+  ]
+}

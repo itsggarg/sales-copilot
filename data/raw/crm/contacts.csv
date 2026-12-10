@@ -1,0 +1,31 @@
+contact_id,account_id,full_name,email,title,phone,is_primary
+CON-001,ACC-001,Jordan Blake,jordan.blake@figma.example,VP Engineering,+1-202-555-0100,true
+CON-002,ACC-001,Priya Nair,priya.nair@figma.example,Procurement Manager,+1-202-555-0101,false
+CON-003,ACC-002,Marcus Hill,marcus.hill@alliedcorp.example,CTO,+1-202-555-0102,true
+CON-004,ACC-002,Sofia Reyes,sofia.reyes@alliedcorp.example,Head of IT,+1-202-555-0103,false
+CON-005,ACC-003,Tom Becker,tom.becker@northwind.example,Director of Operations,+1-202-555-0104,true
+CON-006,ACC-003,Lena Fischer,lena.fischer@northwind.example,Finance Lead,+1-202-555-0105,false
+CON-007,ACC-004,Elena Park,elena.park@alderrobotics.example,VP of Operations,+1-202-555-0106,true
+CON-008,ACC-004,Gabriel Ortiz,gabriel.ortiz@alderrobotics.example,Plant Systems Director,+1-202-555-0107,false
+CON-009,ACC-005,Nadia Shah,nadia.shah@lumengrid.example,Portfolio Planning Director,+1-202-555-0108,true
+CON-010,ACC-005,Omar Bennett,omar.bennett@lumengrid.example,Grid Operations Lead,+1-202-555-0109,false
+CON-011,ACC-006,Sonia Patel,sonia.patel@harborstonehealth.example,Chief Information Officer,+1-202-555-0110,true
+CON-012,ACC-006,Elliot Walker,elliot.walker@harborstonehealth.example,Clinical Security Lead,+1-202-555-0111,false
+CON-013,ACC-007,Grace Kim,grace.kim@northstarfreight.example,VP of Network Operations,+1-202-555-0112,true
+CON-014,ACC-007,Mateo Silva,mateo.silva@northstarfreight.example,Transportation Systems Manager,+1-202-555-0113,false
+CON-015,ACC-008,Olivia Grant,olivia.grant@juniperledger.example,Chief Operating Officer,+1-202-555-0114,true
+CON-016,ACC-008,Adrian Cole,adrian.cole@juniperledger.example,Head of Model Risk,+1-202-555-0115,false
+CON-017,ACC-009,Helena Brooks,helena.brooks@asterionbio.example,VP of Research Operations,+1-202-555-0116,true
+CON-018,ACC-009,Victor Chen,victor.chen@asterionbio.example,Laboratory IT Manager,+1-202-555-0117,false
+CON-019,ACC-010,Maya Ellison,maya.ellison@vellumworks.example,Director of Digital Operations,+1-202-555-0118,true
+CON-020,ACC-010,Colin Reed,colin.reed@vellumworks.example,Rights Systems Engineer,+1-202-555-0119,false
+CON-021,ACC-011,Isabel Torres,isabel.torres@kitebridgelearn.example,Provost,+1-202-555-0120,true
+CON-022,ACC-011,Peter Lawson,peter.lawson@kitebridgelearn.example,Learning Systems Administrator,+1-202-555-0121,false
+CON-023,ACC-012,Andre Martin,andre.martin@solacehospitality.example,Chief Operating Officer,+1-202-555-0122,true
+CON-024,ACC-012,Celia Price,celia.price@solacehospitality.example,Revenue Systems Manager,+1-202-555-0123,false
+CON-025,ACC-013,Fiona Wells,fiona.wells@redwoodcircular.example,Director of Sustainability,+1-202-555-0124,true
+CON-026,ACC-013,David Okafor,david.okafor@redwoodcircular.example,Plant Operations Director,+1-202-555-0125,false
+CON-027,ACC-014,Rachel Kim,rachel.kim@mosaicretail.example,VP of Merchandising,+1-202-555-0126,true
+CON-028,ACC-014,Daniel Foster,daniel.foster@mosaicretail.example,Retail Data Engineering Lead,+1-202-555-0127,false
+CON-029,ACC-015,Sophie Laurent,sophie.laurent@peregrineaero.example,Director of Manufacturing,+1-202-555-0128,true
+CON-030,ACC-015,Marcus Patel,marcus.patel@peregrineaero.example,Export Compliance Lead,+1-202-555-0129,false

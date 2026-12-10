@@ -1,0 +1,54 @@
+{
+  "meeting_id": "MT-0012",
+  "title": "Northstar Freight - Route Visibility Program discovery",
+  "start_time": "2026-04-18T15:00:00Z",
+  "end_time": "2026-04-18T15:45:00Z",
+  "source_tool": "zoom",
+  "attendees": [
+    {
+      "name": "Luis Romero",
+      "email": "luis.romero@yourco.example"
+    },
+    {
+      "name": "Grace Kim",
+      "email": "grace.kim@northstarfreight.example"
+    },
+    {
+      "name": "Mateo Silva",
+      "email": "mateo.silva@northstarfreight.example"
+    }
+  ],
+  "summary": "The group mapped how to reduce missed delivery windows across six regional hubs. Grace Kim emphasized the measure: identify late loads early enough for the team to contact carriers. Mateo Silva requested review of dispatch events from the TMS and carrier status messages from EDI feeds and raised this risk: carrier onboarding during peak shipping season could delay useful results. The team agreed to define a bounded pilot.",
+  "transcript": [
+    {
+      "speaker": "Luis Romero",
+      "start_sec": 8,
+      "text": "Today let's focus on how to reduce missed delivery windows across six regional hubs and agree on a useful first result."
+    },
+    {
+      "speaker": "Grace Kim",
+      "start_sec": 34,
+      "text": "The measure is identify late loads early enough for the team to contact carriers. The current obstacle is that dispatchers need reliable exception alerts, not a duplicate route board."
+    },
+    {
+      "speaker": "Mateo Silva",
+      "start_sec": 78,
+      "text": "We need to validate dispatch events from the TMS and carrier status messages from EDI feeds. We also need to account for carrier onboarding during peak shipping season could delay useful results."
+    },
+    {
+      "speaker": "Luis Romero",
+      "start_sec": 126,
+      "text": "Start with five high-volume carriers, map event codes, then add the long tail once exceptions stabilize."
+    },
+    {
+      "speaker": "Grace Kim",
+      "start_sec": 184,
+      "text": "Keep the evaluation narrow and show the evidence behind each result for Route Visibility Program."
+    },
+    {
+      "speaker": "Luis Romero",
+      "start_sec": 228,
+      "text": "We will document a small pilot that tests whether we can identify late loads early enough for the team to contact carriers."
+    }
+  ]
+}

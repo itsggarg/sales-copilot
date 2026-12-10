@@ -1,0 +1,55 @@
+{
+  "meeting_id": "MT-0004",
+  "title": "Northwind - Fleet Optimization demo",
+  "start_time": "2026-08-28T17:00:00Z",
+  "end_time": "2026-08-28T17:40:00Z",
+  "source_tool": "fireflies",
+  "attendees": [
+    {
+      "name": "Bob Chen",
+      "email": "bob.chen@yourco.example"
+    },
+    {
+      "name": "Tom Becker",
+      "email": "tom.becker@northwind.example"
+    }
+  ],
+  "summary": "Product demo of Fleet Optimization for Northwind. Customer is comparing against RouteWise and is concerned about implementation time and TMS integration.",
+  "transcript": [
+    {
+      "speaker": "Bob Chen",
+      "start_sec": 5,
+      "text": "Thanks, Tom Becker. I'll walk you through route planning and the live dashboard."
+    },
+    {
+      "speaker": "Tom Becker",
+      "start_sec": 60,
+      "text": "The dashboard looks good. My main concern is implementation time. RouteWise told us eight weeks."
+    },
+    {
+      "speaker": "Bob Chen",
+      "start_sec": 78,
+      "text": "Our standard plan is 16 weeks, but we can look at ways to accelerate it."
+    },
+    {
+      "speaker": "Tom Becker",
+      "start_sec": 96,
+      "text": "We also run a custom TMS. How hard is the integration?"
+    },
+    {
+      "speaker": "Bob Chen",
+      "start_sec": 112,
+      "text": "We have a REST API and have connected to several custom TMS platforms. I'll bring in an integration engineer next time."
+    },
+    {
+      "speaker": "Tom Becker",
+      "start_sec": 140,
+      "text": "Okay. Price is the other issue. Their quote is lower, so I need a strong reason to pay more."
+    },
+    {
+      "speaker": "Bob Chen",
+      "start_sec": 158,
+      "text": "Understood. Let me come back with a revised offer and a reference customer."
+    }
+  ]
+}

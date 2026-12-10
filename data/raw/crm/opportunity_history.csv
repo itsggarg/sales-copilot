@@ -1,0 +1,71 @@
+history_id,opportunity_id,field,old_value,new_value,changed_at
+H-001,OPP-001,stage,Prospecting,Qualification,2026-07-22T10:00:00Z
+H-002,OPP-001,stage,Qualification,Proposal,2026-08-18T13:30:00Z
+H-003,OPP-001,amount,450000,500000,2026-08-30T09:00:00Z
+H-004,OPP-001,stage,Proposal,Negotiation,2026-09-10T11:15:00Z
+H-005,OPP-001,close_date,2026-09-30,2026-10-31,2026-09-25T16:45:00Z
+H-006,OPP-001,stage,Negotiation,Closed Lost,2026-10-05T16:20:00Z
+H-007,OPP-002,stage,Proposal,Closed Won,2026-05-20T12:00:00Z
+H-008,OPP-003,stage,Qualification,Proposal,2026-09-02T10:20:00Z
+H-009,OPP-003,stage,Proposal,Negotiation,2026-10-20T15:00:00Z
+H-010,OPP-003,amount,300000,320000,2026-10-20T15:05:00Z
+H-011,OPP-004,stage,Negotiation,Closed Won,2026-06-30T17:05:00Z
+H-012,OPP-005,stage,Proposal,Negotiation,2026-08-10T12:00:00Z
+H-013,OPP-005,stage,Negotiation,Closed Lost,2026-09-18T15:30:00Z
+H-014,OPP-006,stage,Prospecting,Proposal,2026-10-28T09:30:00Z
+H-015,OPP-007,stage,Proposal,Negotiation,2026-03-08T10:15:00Z
+H-016,OPP-007,stage,Negotiation,Closed Won,2026-04-13T11:15:00Z
+H-017,OPP-008,stage,Prospecting,Qualification,2026-02-28T12:15:00Z
+H-018,OPP-008,stage,Qualification,Proposal,2026-03-24T13:15:00Z
+H-019,OPP-008,stage,Proposal,Negotiation,2026-04-15T14:15:00Z
+H-020,OPP-009,stage,Qualification,Proposal,2026-03-31T15:15:00Z
+H-021,OPP-009,stage,Proposal,Closed Lost,2026-05-06T16:15:00Z
+H-022,OPP-010,stage,Prospecting,Qualification,2026-03-31T10:15:00Z
+H-023,OPP-010,stage,Qualification,Proposal,2026-05-06T11:15:00Z
+H-024,OPP-011,stage,Proposal,Negotiation,2026-04-17T12:15:00Z
+H-025,OPP-011,stage,Negotiation,Closed Won,2026-05-23T13:15:00Z
+H-026,OPP-012,stage,Qualification,Proposal,2026-04-17T14:15:00Z
+H-027,OPP-012,stage,Proposal,Closed Lost,2026-05-23T15:15:00Z
+H-028,OPP-013,stage,Prospecting,Qualification,2026-04-22T16:15:00Z
+H-029,OPP-013,stage,Qualification,Proposal,2026-05-16T10:15:00Z
+H-030,OPP-013,stage,Proposal,Negotiation,2026-06-07T11:15:00Z
+H-031,OPP-015,stage,Prospecting,Qualification,2026-05-15T12:15:00Z
+H-032,OPP-015,stage,Qualification,Proposal,2026-06-20T13:15:00Z
+H-033,OPP-016,stage,Proposal,Negotiation,2026-05-15T14:15:00Z
+H-034,OPP-016,stage,Negotiation,Closed Won,2026-06-20T15:15:00Z
+H-035,OPP-017,stage,Qualification,Proposal,2026-06-01T16:15:00Z
+H-036,OPP-017,stage,Proposal,Closed Lost,2026-07-07T10:15:00Z
+H-037,OPP-018,stage,Prospecting,Qualification,2026-05-30T11:15:00Z
+H-038,OPP-019,stage,Prospecting,Qualification,2026-06-12T12:15:00Z
+H-039,OPP-019,stage,Qualification,Proposal,2026-07-06T13:15:00Z
+H-040,OPP-019,stage,Proposal,Negotiation,2026-07-28T14:15:00Z
+H-041,OPP-020,stage,Qualification,Proposal,2026-06-12T15:15:00Z
+H-042,OPP-020,stage,Proposal,Negotiation,2026-07-06T16:15:00Z
+H-043,OPP-020,stage,Negotiation,Closed Won,2026-07-28T10:15:00Z
+H-044,OPP-021,stage,Prospecting,Qualification,2026-07-07T11:15:00Z
+H-045,OPP-021,stage,Qualification,Proposal,2026-08-12T12:15:00Z
+H-046,OPP-022,stage,Qualification,Proposal,2026-07-07T13:15:00Z
+H-047,OPP-022,stage,Proposal,Closed Lost,2026-08-12T14:15:00Z
+H-048,OPP-023,stage,Qualification,Proposal,2026-07-17T15:15:00Z
+H-049,OPP-023,stage,Proposal,Negotiation,2026-08-10T16:15:00Z
+H-050,OPP-023,stage,Negotiation,Closed Won,2026-09-01T10:15:00Z
+H-051,OPP-024,stage,Prospecting,Qualification,2026-07-17T11:15:00Z
+H-052,OPP-024,stage,Qualification,Proposal,2026-08-10T12:15:00Z
+H-053,OPP-024,stage,Proposal,Negotiation,2026-09-01T13:15:00Z
+H-054,OPP-025,stage,Prospecting,Qualification,2026-08-01T14:15:00Z
+H-055,OPP-025,stage,Qualification,Proposal,2026-08-25T15:15:00Z
+H-056,OPP-025,stage,Proposal,Negotiation,2026-09-16T16:15:00Z
+H-057,OPP-026,stage,Qualification,Proposal,2026-08-01T10:15:00Z
+H-058,OPP-026,stage,Proposal,Negotiation,2026-08-25T11:15:00Z
+H-059,OPP-026,stage,Negotiation,Closed Won,2026-09-16T12:15:00Z
+H-060,OPP-027,stage,Prospecting,Qualification,2026-08-28T13:15:00Z
+H-061,OPP-027,stage,Qualification,Proposal,2026-10-03T14:15:00Z
+H-062,OPP-028,stage,Qualification,Proposal,2026-08-20T15:15:00Z
+H-063,OPP-028,stage,Proposal,Negotiation,2026-09-13T16:15:00Z
+H-064,OPP-028,stage,Negotiation,Closed Won,2026-10-05T10:15:00Z
+H-065,OPP-029,stage,Prospecting,Qualification,2026-09-08T11:15:00Z
+H-066,OPP-029,stage,Qualification,Proposal,2026-10-02T12:15:00Z
+H-067,OPP-029,stage,Proposal,Negotiation,2026-10-24T13:15:00Z
+H-068,OPP-030,stage,Qualification,Proposal,2026-09-08T14:15:00Z
+H-069,OPP-030,stage,Proposal,Negotiation,2026-10-02T15:15:00Z
+H-070,OPP-030,stage,Negotiation,Closed Lost,2026-10-24T16:15:00Z
