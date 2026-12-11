@@ -1,0 +1,59 @@
+{
+  "meeting_id": "MT-0035",
+  "title": "HarborPoint Bank - Client Onboarding Automation evaluation",
+  "start_time": "2026-05-14T15:00:00Z",
+  "end_time": "2026-05-14T15:45:00Z",
+  "source_tool": "zoom",
+  "attendees": [
+    {
+      "name": "Jasmine Anderson",
+      "email": "jasmine.anderson@yourco.example"
+    },
+    {
+      "name": "Samuel Brooks",
+      "email": "samuel.brooks@harborpointbank.example"
+    },
+    {
+      "name": "Tara Brooks",
+      "email": "tara.brooks@harborpointbank.example"
+    }
+  ],
+  "summary": "The meeting examined how HarborPoint Bank could reduce onboarding time while preserving KYC review using Client Onboarding Automation. Samuel Brooks required a measurable business result, while Tara Brooks raised auditability and exception handling and the implications for core banking and KYC registry. The proposed investment is 468,000 USD, subject to the agreed scope. The group paused HarborPoint Bank Client Onboarding Automation because auditability and exception handling could not be resolved in this buying window.",
+  "transcript": [
+    {
+      "speaker": "Jasmine Anderson",
+      "start_sec": 5,
+      "text": "Let's confirm the operational problem, the evidence needed for a decision, and the smallest useful scope for HarborPoint Bank Client Onboarding Automation."
+    },
+    {
+      "speaker": "Samuel Brooks",
+      "start_sec": 32,
+      "text": "Our goal is to reduce onboarding time while preserving KYC review. A pilot only makes sense if frontline teams can see that result without duplicating their work in core banking and KYC registry."
+    },
+    {
+      "speaker": "Tara Brooks",
+      "start_sec": 78,
+      "text": "The main review issue is auditability and exception handling. We need clear access boundaries, named approvers, and a rollback path before procurement can support this."
+    },
+    {
+      "speaker": "Jasmine Anderson",
+      "start_sec": 126,
+      "text": "We can start read-only with one team, baseline the current process, and hold a weekly checkpoint with both business and technical owners."
+    },
+    {
+      "speaker": "Samuel Brooks",
+      "start_sec": 181,
+      "text": "That is workable. Keep the first phase narrow and make the success measure visible to the sponsor group. The proposed investment is 468,000 USD, subject to the agreed scope."
+    },
+    {
+      "speaker": "Tara Brooks",
+      "start_sec": 238,
+      "text": "Document who supplies each core banking and KYC registry field and how exceptions are handled. We do not want unresolved data issues presented as reliable recommendations."
+    },
+    {
+      "speaker": "Jasmine Anderson",
+      "start_sec": 294,
+      "text": "The group paused HarborPoint Bank Client Onboarding Automation because auditability and exception handling could not be resolved in this buying window. We will circulate the owners, dates, and decision criteria before the next checkpoint."
+    }
+  ]
+}

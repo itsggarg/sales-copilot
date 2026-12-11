@@ -1,0 +1,59 @@
+{
+  "meeting_id": "MT-0050",
+  "title": "UrbanNest Stores - Network Service Assurance evaluation",
+  "start_time": "2026-09-11T15:00:00Z",
+  "end_time": "2026-09-11T15:45:00Z",
+  "source_tool": "teams",
+  "attendees": [
+    {
+      "name": "Hannah Bennett",
+      "email": "hannah.bennett@yourco.example"
+    },
+    {
+      "name": "Olivia Carter",
+      "email": "olivia.carter@urbanneststores.example"
+    },
+    {
+      "name": "Patrick Carter",
+      "email": "patrick.carter@urbanneststores.example"
+    }
+  ],
+  "summary": "The meeting examined how UrbanNest Stores could reduce repeat incidents and enterprise churn using Network Service Assurance. Olivia Carter required a measurable business result, while Patrick Carter raised event volume and root-cause confidence and the implications for OSS, BSS, and service desk. Commercials will wait until the evaluation scope is clear. The group agreed to document a bounded evaluation for UrbanNest Stores Network Service Assurance with owners and a measurable checkpoint.",
+  "transcript": [
+    {
+      "speaker": "Hannah Bennett",
+      "start_sec": 5,
+      "text": "Let's confirm the operational problem, the evidence needed for a decision, and the smallest useful scope for UrbanNest Stores Network Service Assurance."
+    },
+    {
+      "speaker": "Olivia Carter",
+      "start_sec": 32,
+      "text": "Our goal is to reduce repeat incidents and enterprise churn. A pilot only makes sense if frontline teams can see that result without duplicating their work in OSS, BSS, and service desk."
+    },
+    {
+      "speaker": "Patrick Carter",
+      "start_sec": 78,
+      "text": "The main review issue is event volume and root-cause confidence. We need clear access boundaries, named approvers, and a rollback path before procurement can support this."
+    },
+    {
+      "speaker": "Hannah Bennett",
+      "start_sec": 126,
+      "text": "We can start read-only with one team, baseline the current process, and hold a weekly checkpoint with both business and technical owners."
+    },
+    {
+      "speaker": "Olivia Carter",
+      "start_sec": 181,
+      "text": "That is workable. Keep the first phase narrow and make the success measure visible to the sponsor group. Commercials will wait until the evaluation scope is clear."
+    },
+    {
+      "speaker": "Patrick Carter",
+      "start_sec": 238,
+      "text": "Document who supplies each OSS, BSS, and service desk field and how exceptions are handled. We do not want unresolved data issues presented as reliable recommendations."
+    },
+    {
+      "speaker": "Hannah Bennett",
+      "start_sec": 294,
+      "text": "The group agreed to document a bounded evaluation for UrbanNest Stores Network Service Assurance with owners and a measurable checkpoint. We will circulate the owners, dates, and decision criteria before the next checkpoint."
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "meeting_id": "MT-0041",
+  "title": "Quantum Education - Student Success Workflow evaluation",
+  "start_time": "2026-07-01T15:00:00Z",
+  "end_time": "2026-07-01T15:45:00Z",
+  "source_tool": "zoom",
+  "attendees": [
+    {
+      "name": "Paula Anderson",
+      "email": "paula.anderson@yourco.example"
+    },
+    {
+      "name": "Eva Brooks",
+      "email": "eva.brooks@quantumeducation.example"
+    },
+    {
+      "name": "Francis Brooks",
+      "email": "francis.brooks@quantumeducation.example"
+    }
+  ],
+  "summary": "The meeting examined how Quantum Education could improve retention through earlier advisor outreach using Student Success Workflow. Eva Brooks required a measurable business result, while Francis Brooks raised student privacy and advisor workload and the implications for SIS and LMS. The proposed investment is 100,000 USD, subject to the agreed scope. The group agreed to document a bounded evaluation for Quantum Education Student Success Workflow with owners and a measurable checkpoint.",
+  "transcript": [
+    {
+      "speaker": "Paula Anderson",
+      "start_sec": 5,
+      "text": "Let's confirm the operational problem, the evidence needed for a decision, and the smallest useful scope for Quantum Education Student Success Workflow."
+    },
+    {
+      "speaker": "Eva Brooks",
+      "start_sec": 32,
+      "text": "Our goal is to improve retention through earlier advisor outreach. A pilot only makes sense if frontline teams can see that result without duplicating their work in SIS and LMS."
+    },
+    {
+      "speaker": "Francis Brooks",
+      "start_sec": 78,
+      "text": "The main review issue is student privacy and advisor workload. We need clear access boundaries, named approvers, and a rollback path before procurement can support this."
+    },
+    {
+      "speaker": "Paula Anderson",
+      "start_sec": 126,
+      "text": "We can start read-only with one team, baseline the current process, and hold a weekly checkpoint with both business and technical owners."
+    },
+    {
+      "speaker": "Eva Brooks",
+      "start_sec": 181,
+      "text": "That is workable. Keep the first phase narrow and make the success measure visible to the sponsor group. The proposed investment is 100,000 USD, subject to the agreed scope."
+    },
+    {
+      "speaker": "Francis Brooks",
+      "start_sec": 238,
+      "text": "Document who supplies each SIS and LMS field and how exceptions are handled. We do not want unresolved data issues presented as reliable recommendations."
+    },
+    {
+      "speaker": "Paula Anderson",
+      "start_sec": 294,
+      "text": "The group agreed to document a bounded evaluation for Quantum Education Student Success Workflow with owners and a measurable checkpoint. We will circulate the owners, dates, and decision criteria before the next checkpoint."
+    }
+  ]
+}

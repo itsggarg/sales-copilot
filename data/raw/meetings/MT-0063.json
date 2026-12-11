@@ -1,0 +1,59 @@
+{
+  "meeting_id": "MT-0063",
+  "title": "CoastalStay Resorts - Claims Workflow Automation evaluation",
+  "start_time": "2026-05-08T15:00:00Z",
+  "end_time": "2026-05-08T15:45:00Z",
+  "source_tool": "zoom",
+  "attendees": [
+    {
+      "name": "Daniel Castillo",
+      "email": "daniel.castillo@yourco.example"
+    },
+    {
+      "name": "Grace Diaz",
+      "email": "grace.diaz@coastalstayresorts.example"
+    },
+    {
+      "name": "Henry Diaz",
+      "email": "henry.diaz@coastalstayresorts.example"
+    }
+  ],
+  "summary": "The meeting examined how CoastalStay Resorts could shorten claims cycle time without weakening controls using Claims Workflow Automation. Grace Diaz required a measurable business result, while Henry Diaz raised audit evidence and adjuster adoption and the implications for claims platform and document store. Commercials will wait until the evaluation scope is clear. The group agreed to document a bounded evaluation for CoastalStay Resorts Claims Workflow Automation with owners and a measurable checkpoint.",
+  "transcript": [
+    {
+      "speaker": "Daniel Castillo",
+      "start_sec": 5,
+      "text": "Let's confirm the operational problem, the evidence needed for a decision, and the smallest useful scope for CoastalStay Resorts Claims Workflow Automation."
+    },
+    {
+      "speaker": "Grace Diaz",
+      "start_sec": 32,
+      "text": "Our goal is to shorten claims cycle time without weakening controls. A pilot only makes sense if frontline teams can see that result without duplicating their work in claims platform and document store."
+    },
+    {
+      "speaker": "Henry Diaz",
+      "start_sec": 78,
+      "text": "The main review issue is audit evidence and adjuster adoption. We need clear access boundaries, named approvers, and a rollback path before procurement can support this."
+    },
+    {
+      "speaker": "Daniel Castillo",
+      "start_sec": 126,
+      "text": "We can start read-only with one team, baseline the current process, and hold a weekly checkpoint with both business and technical owners."
+    },
+    {
+      "speaker": "Grace Diaz",
+      "start_sec": 181,
+      "text": "That is workable. Keep the first phase narrow and make the success measure visible to the sponsor group. Commercials will wait until the evaluation scope is clear."
+    },
+    {
+      "speaker": "Henry Diaz",
+      "start_sec": 238,
+      "text": "Document who supplies each claims platform and document store field and how exceptions are handled. We do not want unresolved data issues presented as reliable recommendations."
+    },
+    {
+      "speaker": "Daniel Castillo",
+      "start_sec": 294,
+      "text": "The group agreed to document a bounded evaluation for CoastalStay Resorts Claims Workflow Automation with owners and a measurable checkpoint. We will circulate the owners, dates, and decision criteria before the next checkpoint."
+    }
+  ]
+}

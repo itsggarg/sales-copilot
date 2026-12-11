@@ -1,0 +1,59 @@
+{
+  "meeting_id": "MT-0048",
+  "title": "NexaPath Systems - Research Operations Portal evaluation",
+  "start_time": "2026-08-26T15:00:00Z",
+  "end_time": "2026-08-26T15:45:00Z",
+  "source_tool": "teams",
+  "attendees": [
+    {
+      "name": "Farah Bennett",
+      "email": "farah.bennett@yourco.example"
+    },
+    {
+      "name": "Karen Carter",
+      "email": "karen.carter@nexapathsystems.example"
+    },
+    {
+      "name": "Liam Carter",
+      "email": "liam.carter@nexapathsystems.example"
+    }
+  ],
+  "summary": "The meeting examined how NexaPath Systems could shorten experiment review and approval cycles using Research Operations Portal. Karen Carter required a measurable business result, while Liam Carter raised validation evidence and controlled vocabularies and the implications for LIMS and document management. Commercials will wait until the evaluation scope is clear. The group agreed to document a bounded evaluation for NexaPath Systems Research Operations Portal with owners and a measurable checkpoint.",
+  "transcript": [
+    {
+      "speaker": "Farah Bennett",
+      "start_sec": 5,
+      "text": "Let's confirm the operational problem, the evidence needed for a decision, and the smallest useful scope for NexaPath Systems Research Operations Portal."
+    },
+    {
+      "speaker": "Karen Carter",
+      "start_sec": 32,
+      "text": "Our goal is to shorten experiment review and approval cycles. A pilot only makes sense if frontline teams can see that result without duplicating their work in LIMS and document management."
+    },
+    {
+      "speaker": "Liam Carter",
+      "start_sec": 78,
+      "text": "The main review issue is validation evidence and controlled vocabularies. We need clear access boundaries, named approvers, and a rollback path before procurement can support this."
+    },
+    {
+      "speaker": "Farah Bennett",
+      "start_sec": 126,
+      "text": "We can start read-only with one team, baseline the current process, and hold a weekly checkpoint with both business and technical owners."
+    },
+    {
+      "speaker": "Karen Carter",
+      "start_sec": 181,
+      "text": "That is workable. Keep the first phase narrow and make the success measure visible to the sponsor group. Commercials will wait until the evaluation scope is clear."
+    },
+    {
+      "speaker": "Liam Carter",
+      "start_sec": 238,
+      "text": "Document who supplies each LIMS and document management field and how exceptions are handled. We do not want unresolved data issues presented as reliable recommendations."
+    },
+    {
+      "speaker": "Farah Bennett",
+      "start_sec": 294,
+      "text": "The group agreed to document a bounded evaluation for NexaPath Systems Research Operations Portal with owners and a measurable checkpoint. We will circulate the owners, dates, and decision criteria before the next checkpoint."
+    }
+  ]
+}

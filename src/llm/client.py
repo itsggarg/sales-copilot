@@ -6,6 +6,7 @@ No other module talks to an LLM provider directly.
 
 from __future__ import annotations
 
+from collections import OrderedDict
 from email.utils import parsedate_to_datetime
 import json
 import logging
@@ -26,6 +27,8 @@ T = TypeVar("T")
 _EMBEDDER: Any | None = None
 _EMBEDDER_MODEL_NAME: str | None = None
 _EMBEDDER_LOCK = threading.Lock()
+_EMBED_CACHE_LOCK = threading.RLock()
+_EMBED_CACHE: OrderedDict[tuple[str, str], list[float]] = OrderedDict()
 
 logger = logging.getLogger(__name__)
 
@@ -318,36 +321,64 @@ def chat_json(
 # ---------------------------------------------------------
 
 def embed(texts: list[str]) -> list[list[float]]:
-    """Generate normalized sentence embeddings.
-
-    Loads the configured SentenceTransformer model once and reuses it.
-    """
+    """Generate normalized embeddings, batching misses and caching repeated text."""
 
     if not texts:
         return []
 
-    model = _get_embedder()
+    model_name = llm_config.get_embedding_model_name()
+    cache_size = max(0, int(getattr(settings, "LLM_EMBED_CACHE_SIZE", 1024)))
+    results: list[list[float] | None] = [None] * len(texts)
+    missing: list[str] = []
+    missing_set: set[str] = set()
 
-    batch_size = max(
-        1,
-        int(
-            getattr(
-                settings,
-                "LLM_EMBED_BATCH_SIZE",
-                getattr(llm_config, "EMBED_BATCH_SIZE", 32),
+    with _EMBED_CACHE_LOCK:
+        for index, text in enumerate(texts):
+            key = (model_name, text)
+            cached = _EMBED_CACHE.get(key)
+            if cached is not None:
+                _EMBED_CACHE.move_to_end(key)
+                results[index] = cached
+            elif text not in missing_set:
+                missing_set.add(text)
+                missing.append(text)
+
+        if missing:
+            model = _get_embedder()
+            batch_size = max(
+                1,
+                int(getattr(
+                    settings,
+                    "LLM_EMBED_BATCH_SIZE",
+                    getattr(llm_config, "EMBED_BATCH_SIZE", 32),
+                )),
             )
-        ),
-    )
+            vectors = model.encode(
+                missing,
+                batch_size=batch_size,
+                normalize_embeddings=True,
+                convert_to_numpy=True,
+                show_progress_bar=False,
+            )
+            for text, vector in zip(missing, vectors):
+                value = vector.tolist()
+                if cache_size:
+                    key = (model_name, text)
+                    _EMBED_CACHE[key] = value
+                    _EMBED_CACHE.move_to_end(key)
+                # Fill every duplicate occurrence in the caller's order.
+                for index, candidate in enumerate(texts):
+                    if candidate == text and results[index] is None:
+                        results[index] = value
+            while len(_EMBED_CACHE) > cache_size:
+                _EMBED_CACHE.popitem(last=False)
 
-    vectors = model.encode(
-        texts,
-        batch_size=batch_size,
-        normalize_embeddings=True,
-        convert_to_numpy=True,
-        show_progress_bar=False,
-    )
+    return [value for value in results if value is not None]
 
-    return [vec.tolist() for vec in vectors]
+
+def warm_embedder() -> None:
+    """Load the configured model without encoding a request-specific string."""
+    _get_embedder()
 
 
 # ---------------------------------------------------------

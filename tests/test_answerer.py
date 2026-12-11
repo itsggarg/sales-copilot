@@ -2,40 +2,6 @@ import settings
 from src.inference import answerer
 
 
-def test_generate_answer_retries_when_provider_hits_output_limit(monkeypatch):
-    monkeypatch.setattr(settings, "ANSWER_MAX_TOKENS", 2500, raising=False)
-    monkeypatch.setattr(settings, "ANSWER_RETRY_MAX_TOKENS", 5000, raising=False)
-    responses = [("incomplete", "length"), ("complete answer", "stop")]
-    calls = []
-
-    def fake_chat(*args, **kwargs):
-        calls.append({"kwargs": kwargs, "messages": args[1]})
-        return responses.pop(0)
-
-    monkeypatch.setattr(answerer, "chat", fake_chat)
-
-    assert answerer.generate_answer([]) == "complete answer"
-    assert [call["kwargs"]["max_tokens"] for call in calls] == [2500, 5000]
-    assert all(call["kwargs"]["return_finish_reason"] for call in calls)
-    assert "hard output limit is 2500 tokens" in calls[0]["messages"][0]["content"]
-    assert "hard output limit is 5000 tokens" in calls[1]["messages"][0]["content"]
-
-
-def test_generate_answer_marks_response_if_retry_is_still_truncated(monkeypatch):
-    monkeypatch.setattr(settings, "ANSWER_MAX_TOKENS", 2500, raising=False)
-    monkeypatch.setattr(settings, "ANSWER_RETRY_MAX_TOKENS", 5000, raising=False)
-    monkeypatch.setattr(
-        answerer,
-        "chat",
-        lambda *_args, **_kwargs: ("still incomplete", "length"),
-    )
-
-    answer = answerer.generate_answer([])
-
-    assert answer.startswith("still incomplete")
-    assert "may be incomplete" in answer
-
-
 def test_generate_structured_answer_validates_contract_and_passes_schema(monkeypatch):
     captured = {}
 

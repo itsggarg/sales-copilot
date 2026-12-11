@@ -135,6 +135,821 @@
       "allowed_account_ids": [
         "ACC-015"
       ]
+    },
+    {
+      "user_id": "adriana",
+      "name": "Adrian Anderson",
+      "email": "adrian.anderson@yourco.example",
+      "role": "manager",
+      "allowed_account_ids": [
+        "ACC-016",
+        "ACC-017",
+        "ACC-018",
+        "ACC-019",
+        "ACC-020",
+        "ACC-021"
+      ]
+    },
+    {
+      "user_id": "beatricea",
+      "name": "Beatrice Anderson",
+      "email": "beatrice.anderson@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-017"
+      ]
+    },
+    {
+      "user_id": "caleba",
+      "name": "Caleb Anderson",
+      "email": "caleb.anderson@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-018"
+      ]
+    },
+    {
+      "user_id": "daniela",
+      "name": "Daniel Anderson",
+      "email": "daniel.anderson@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-019"
+      ]
+    },
+    {
+      "user_id": "elenaa",
+      "name": "Elena Anderson",
+      "email": "elena.anderson@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-020"
+      ]
+    },
+    {
+      "user_id": "faraha",
+      "name": "Farah Anderson",
+      "email": "farah.anderson@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-021"
+      ]
+    },
+    {
+      "user_id": "gabriela",
+      "name": "Gabriel Anderson",
+      "email": "gabriel.anderson@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-022"
+      ]
+    },
+    {
+      "user_id": "hannaha",
+      "name": "Hannah Anderson",
+      "email": "hannah.anderson@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-023",
+        "ACC-024"
+      ]
+    },
+    {
+      "user_id": "isaaca",
+      "name": "Isaac Anderson",
+      "email": "isaac.anderson@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-024"
+      ]
+    },
+    {
+      "user_id": "jasminea",
+      "name": "Jasmine Anderson",
+      "email": "jasmine.anderson@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-025"
+      ]
+    },
+    {
+      "user_id": "kevina",
+      "name": "Kevin Anderson",
+      "email": "kevin.anderson@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-026"
+      ]
+    },
+    {
+      "user_id": "lenaa",
+      "name": "Lena Anderson",
+      "email": "lena.anderson@yourco.example",
+      "role": "manager",
+      "allowed_account_ids": [
+        "ACC-027",
+        "ACC-028",
+        "ACC-029"
+      ]
+    },
+    {
+      "user_id": "marcusa",
+      "name": "Marcus Anderson",
+      "email": "marcus.anderson@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-028"
+      ]
+    },
+    {
+      "user_id": "noraa",
+      "name": "Nora Anderson",
+      "email": "nora.anderson@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-029"
+      ]
+    },
+    {
+      "user_id": "owena",
+      "name": "Owen Anderson",
+      "email": "owen.anderson@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-030",
+        "ACC-031"
+      ]
+    },
+    {
+      "user_id": "paulaa",
+      "name": "Paula Anderson",
+      "email": "paula.anderson@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-031"
+      ]
+    },
+    {
+      "user_id": "quentina",
+      "name": "Quentin Anderson",
+      "email": "quentin.anderson@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-032"
+      ]
+    },
+    {
+      "user_id": "adrianb",
+      "name": "Adrian Bennett",
+      "email": "adrian.bennett@yourco.example",
+      "role": "manager",
+      "allowed_account_ids": [
+        "ACC-033",
+        "ACC-034",
+        "ACC-035",
+        "ACC-036",
+        "ACC-037",
+        "ACC-038"
+      ]
+    },
+    {
+      "user_id": "beatriceb",
+      "name": "Beatrice Bennett",
+      "email": "beatrice.bennett@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-034"
+      ]
+    },
+    {
+      "user_id": "calebb",
+      "name": "Caleb Bennett",
+      "email": "caleb.bennett@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-035"
+      ]
+    },
+    {
+      "user_id": "danielb",
+      "name": "Daniel Bennett",
+      "email": "daniel.bennett@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-036"
+      ]
+    },
+    {
+      "user_id": "elenab",
+      "name": "Elena Bennett",
+      "email": "elena.bennett@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-037",
+        "ACC-038"
+      ]
+    },
+    {
+      "user_id": "farahb",
+      "name": "Farah Bennett",
+      "email": "farah.bennett@yourco.example",
+      "role": "manager",
+      "allowed_account_ids": [
+        "ACC-038",
+        "ACC-039",
+        "ACC-040"
+      ]
+    },
+    {
+      "user_id": "gabrielb",
+      "name": "Gabriel Bennett",
+      "email": "gabriel.bennett@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-039"
+      ]
+    },
+    {
+      "user_id": "hannahb",
+      "name": "Hannah Bennett",
+      "email": "hannah.bennett@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-040"
+      ]
+    },
+    {
+      "user_id": "isaacb",
+      "name": "Isaac Bennett",
+      "email": "isaac.bennett@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-041"
+      ]
+    },
+    {
+      "user_id": "jasmineb",
+      "name": "Jasmine Bennett",
+      "email": "jasmine.bennett@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-042"
+      ]
+    },
+    {
+      "user_id": "kevinb",
+      "name": "Kevin Bennett",
+      "email": "kevin.bennett@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-043"
+      ]
+    },
+    {
+      "user_id": "lenab",
+      "name": "Lena Bennett",
+      "email": "lena.bennett@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-044",
+        "ACC-045"
+      ]
+    },
+    {
+      "user_id": "marcusb",
+      "name": "Marcus Bennett",
+      "email": "marcus.bennett@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-045"
+      ]
+    },
+    {
+      "user_id": "norab",
+      "name": "Nora Bennett",
+      "email": "nora.bennett@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-046"
+      ]
+    },
+    {
+      "user_id": "owenb",
+      "name": "Owen Bennett",
+      "email": "owen.bennett@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-047"
+      ]
+    },
+    {
+      "user_id": "paulab",
+      "name": "Paula Bennett",
+      "email": "paula.bennett@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-048"
+      ]
+    },
+    {
+      "user_id": "quentinb",
+      "name": "Quentin Bennett",
+      "email": "quentin.bennett@yourco.example",
+      "role": "manager",
+      "allowed_account_ids": [
+        "ACC-049",
+        "ACC-050",
+        "ACC-051"
+      ]
+    },
+    {
+      "user_id": "adrianc",
+      "name": "Adrian Castillo",
+      "email": "adrian.castillo@yourco.example",
+      "role": "manager",
+      "allowed_account_ids": [
+        "ACC-050",
+        "ACC-051",
+        "ACC-052",
+        "ACC-053",
+        "ACC-054",
+        "ACC-055"
+      ]
+    },
+    {
+      "user_id": "beatricec",
+      "name": "Beatrice Castillo",
+      "email": "beatrice.castillo@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-051",
+        "ACC-052"
+      ]
+    },
+    {
+      "user_id": "calebc",
+      "name": "Caleb Castillo",
+      "email": "caleb.castillo@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-052"
+      ]
+    },
+    {
+      "user_id": "danielc",
+      "name": "Daniel Castillo",
+      "email": "daniel.castillo@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-053"
+      ]
+    },
+    {
+      "user_id": "elenac",
+      "name": "Elena Castillo",
+      "email": "elena.castillo@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-054"
+      ]
+    },
+    {
+      "user_id": "farahc",
+      "name": "Farah Castillo",
+      "email": "farah.castillo@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-055"
+      ]
+    },
+    {
+      "user_id": "gabrielc",
+      "name": "Gabriel Castillo",
+      "email": "gabriel.castillo@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-056"
+      ]
+    },
+    {
+      "user_id": "hannahc",
+      "name": "Hannah Castillo",
+      "email": "hannah.castillo@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-057"
+      ]
+    },
+    {
+      "user_id": "isaacc",
+      "name": "Isaac Castillo",
+      "email": "isaac.castillo@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-058",
+        "ACC-059"
+      ]
+    },
+    {
+      "user_id": "jasminec",
+      "name": "Jasmine Castillo",
+      "email": "jasmine.castillo@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-059"
+      ]
+    },
+    {
+      "user_id": "kevinc",
+      "name": "Kevin Castillo",
+      "email": "kevin.castillo@yourco.example",
+      "role": "manager",
+      "allowed_account_ids": [
+        "ACC-060",
+        "ACC-061",
+        "ACC-062"
+      ]
+    },
+    {
+      "user_id": "lenac",
+      "name": "Lena Castillo",
+      "email": "lena.castillo@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-061"
+      ]
+    },
+    {
+      "user_id": "marcusc",
+      "name": "Marcus Castillo",
+      "email": "marcus.castillo@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-062"
+      ]
+    },
+    {
+      "user_id": "norac",
+      "name": "Nora Castillo",
+      "email": "nora.castillo@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-063"
+      ]
+    },
+    {
+      "user_id": "owenc",
+      "name": "Owen Castillo",
+      "email": "owen.castillo@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-064"
+      ]
+    },
+    {
+      "user_id": "paulac",
+      "name": "Paula Castillo",
+      "email": "paula.castillo@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-065",
+        "ACC-066"
+      ]
+    },
+    {
+      "user_id": "quentinc",
+      "name": "Quentin Castillo",
+      "email": "quentin.castillo@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-066"
+      ]
+    },
+    {
+      "user_id": "adriand",
+      "name": "Adrian Dawson",
+      "email": "adrian.dawson@yourco.example",
+      "role": "manager",
+      "allowed_account_ids": [
+        "ACC-067",
+        "ACC-068",
+        "ACC-069",
+        "ACC-070",
+        "ACC-071",
+        "ACC-072"
+      ]
+    },
+    {
+      "user_id": "beatriced",
+      "name": "Beatrice Dawson",
+      "email": "beatrice.dawson@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-068"
+      ]
+    },
+    {
+      "user_id": "calebd",
+      "name": "Caleb Dawson",
+      "email": "caleb.dawson@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-069"
+      ]
+    },
+    {
+      "user_id": "danield",
+      "name": "Daniel Dawson",
+      "email": "daniel.dawson@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-070"
+      ]
+    },
+    {
+      "user_id": "elenad",
+      "name": "Elena Dawson",
+      "email": "elena.dawson@yourco.example",
+      "role": "manager",
+      "allowed_account_ids": [
+        "ACC-071",
+        "ACC-072",
+        "ACC-073"
+      ]
+    },
+    {
+      "user_id": "farahd",
+      "name": "Farah Dawson",
+      "email": "farah.dawson@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-072",
+        "ACC-073"
+      ]
+    },
+    {
+      "user_id": "gabrield",
+      "name": "Gabriel Dawson",
+      "email": "gabriel.dawson@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-073"
+      ]
+    },
+    {
+      "user_id": "hannahd",
+      "name": "Hannah Dawson",
+      "email": "hannah.dawson@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-074"
+      ]
+    },
+    {
+      "user_id": "isaacd",
+      "name": "Isaac Dawson",
+      "email": "isaac.dawson@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-075"
+      ]
+    },
+    {
+      "user_id": "jasmined",
+      "name": "Jasmine Dawson",
+      "email": "jasmine.dawson@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-076"
+      ]
+    },
+    {
+      "user_id": "kevind",
+      "name": "Kevin Dawson",
+      "email": "kevin.dawson@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-077"
+      ]
+    },
+    {
+      "user_id": "lenad",
+      "name": "Lena Dawson",
+      "email": "lena.dawson@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-078"
+      ]
+    },
+    {
+      "user_id": "marcusd",
+      "name": "Marcus Dawson",
+      "email": "marcus.dawson@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-079",
+        "ACC-080"
+      ]
+    },
+    {
+      "user_id": "norad",
+      "name": "Nora Dawson",
+      "email": "nora.dawson@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-080"
+      ]
+    },
+    {
+      "user_id": "owend",
+      "name": "Owen Dawson",
+      "email": "owen.dawson@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-081"
+      ]
+    },
+    {
+      "user_id": "paulad",
+      "name": "Paula Dawson",
+      "email": "paula.dawson@yourco.example",
+      "role": "manager",
+      "allowed_account_ids": [
+        "ACC-082",
+        "ACC-083",
+        "ACC-084"
+      ]
+    },
+    {
+      "user_id": "quentind",
+      "name": "Quentin Dawson",
+      "email": "quentin.dawson@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-083"
+      ]
+    },
+    {
+      "user_id": "adriane",
+      "name": "Adrian Ellis",
+      "email": "adrian.ellis@yourco.example",
+      "role": "manager",
+      "allowed_account_ids": [
+        "ACC-084",
+        "ACC-085",
+        "ACC-086",
+        "ACC-087",
+        "ACC-088",
+        "ACC-089"
+      ]
+    },
+    {
+      "user_id": "beatricee",
+      "name": "Beatrice Ellis",
+      "email": "beatrice.ellis@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-085"
+      ]
+    },
+    {
+      "user_id": "calebe",
+      "name": "Caleb Ellis",
+      "email": "caleb.ellis@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-086",
+        "ACC-087"
+      ]
+    },
+    {
+      "user_id": "daniele",
+      "name": "Daniel Ellis",
+      "email": "daniel.ellis@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-087"
+      ]
+    },
+    {
+      "user_id": "elenae",
+      "name": "Elena Ellis",
+      "email": "elena.ellis@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-088"
+      ]
+    },
+    {
+      "user_id": "farahe",
+      "name": "Farah Ellis",
+      "email": "farah.ellis@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-089"
+      ]
+    },
+    {
+      "user_id": "gabriele",
+      "name": "Gabriel Ellis",
+      "email": "gabriel.ellis@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-090"
+      ]
+    },
+    {
+      "user_id": "hannahe",
+      "name": "Hannah Ellis",
+      "email": "hannah.ellis@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-091"
+      ]
+    },
+    {
+      "user_id": "isaace",
+      "name": "Isaac Ellis",
+      "email": "isaac.ellis@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-092"
+      ]
+    },
+    {
+      "user_id": "jasminee",
+      "name": "Jasmine Ellis",
+      "email": "jasmine.ellis@yourco.example",
+      "role": "manager",
+      "allowed_account_ids": [
+        "ACC-093",
+        "ACC-094",
+        "ACC-095"
+      ]
+    },
+    {
+      "user_id": "kevine",
+      "name": "Kevin Ellis",
+      "email": "kevin.ellis@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-094"
+      ]
+    },
+    {
+      "user_id": "lenae",
+      "name": "Lena Ellis",
+      "email": "lena.ellis@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-095"
+      ]
+    },
+    {
+      "user_id": "marcuse",
+      "name": "Marcus Ellis",
+      "email": "marcus.ellis@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-096"
+      ]
+    },
+    {
+      "user_id": "norae",
+      "name": "Nora Ellis",
+      "email": "nora.ellis@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-097"
+      ]
+    },
+    {
+      "user_id": "owene",
+      "name": "Owen Ellis",
+      "email": "owen.ellis@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-098"
+      ]
+    },
+    {
+      "user_id": "paulae",
+      "name": "Paula Ellis",
+      "email": "paula.ellis@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-099"
+      ]
+    },
+    {
+      "user_id": "quentine",
+      "name": "Quentin Ellis",
+      "email": "quentin.ellis@yourco.example",
+      "role": "rep",
+      "allowed_account_ids": [
+        "ACC-100",
+        "ACC-016"
+      ]
     }
   ]
 }

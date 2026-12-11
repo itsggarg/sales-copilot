@@ -35,14 +35,31 @@ def _password_hash(password: str, salt: bytes, iterations: int = _HASH_ITERATION
     return digest.hex()
 
 
-def _new_credential(user_id: str) -> dict[str, Any]:
+def _new_credential(password: str) -> dict[str, Any]:
     salt = secrets.token_bytes(_SALT_BYTES)
     return {
+        "version": 2,
         "algorithm": _HASH_ALGORITHM,
         "iterations": _HASH_ITERATIONS,
         "salt": salt.hex(),
-        "password_hash": _password_hash(user_id, salt),
+        "password_hash": _password_hash(password, salt),
     }
+
+
+def _is_predictable_credential(user_id: str, credential: Any) -> bool:
+    """Detect credentials created by the old password=user_id demo behavior."""
+    if not isinstance(credential, dict):
+        return False
+    try:
+        if int(credential.get("version", 1)) >= 2:
+            return False
+        salt = bytes.fromhex(credential["salt"])
+        iterations = int(credential["iterations"])
+        expected = str(credential["password_hash"])
+    except (KeyError, TypeError, ValueError):
+        return False
+    predictable = _password_hash(user_id, salt, iterations)
+    return hmac.compare_digest(predictable, expected)
 
 
 def _write_credentials(path: Path, credentials: dict[str, Any]) -> None:
@@ -52,8 +69,20 @@ def _write_credentials(path: Path, credentials: dict[str, Any]) -> None:
     os.replace(temporary, path)
 
 
-def ensure_credentials(users_path: Path, credentials_path: Path) -> None:
-    """Create hashed demo credentials for configured users, preserving existing hashes."""
+def ensure_credentials(
+    users_path: Path,
+    credentials_path: Path,
+    bootstrap_password: str | None = None,
+) -> dict[str, str]:
+    """Create non-predictable credentials and rotate legacy password=user_id entries.
+
+    Returns plaintext passwords only for newly generated credentials so the local
+    startup entry point can show them once to the operator. Existing strong hashes
+    are preserved. Set WEB_BOOTSTRAP_PASSWORD for repeatable local provisioning.
+    """
+    if bootstrap_password is not None and len(bootstrap_password) < 12:
+        raise ValueError("WEB_BOOTSTRAP_PASSWORD must contain at least 12 characters.")
+
     user_ids = _configured_user_ids(users_path)
     credentials: dict[str, Any] = {}
     if credentials_path.exists():
@@ -65,17 +94,26 @@ def ensure_credentials(users_path: Path, credentials_path: Path) -> None:
         if not isinstance(credentials, dict):
             raise ValueError(f"Expected a user map in {credentials_path}")
 
+    generated: dict[str, str] = {}
     changed = False
     for user_id in user_ids:
-        if user_id not in credentials:
-            credentials[user_id] = _new_credential(user_id)
-            changed = True
+        needs_password = user_id not in credentials or _is_predictable_credential(
+            user_id, credentials[user_id]
+        )
+        if not needs_password:
+            continue
+        password = bootstrap_password or secrets.token_urlsafe(24)
+        credentials[user_id] = _new_credential(password)
+        if not bootstrap_password:
+            generated[user_id] = password
+        changed = True
     if changed:
         _write_credentials(credentials_path, credentials)
+    return generated
 
 
 def verify_credentials(user_id: str, password: str, credentials_path: Path) -> bool:
-    """Verify a password against its salted hash; initial demo passwords equal user IDs."""
+    """Verify a password against its salted, non-predictable bootstrap hash."""
     try:
         data = json.loads(credentials_path.read_text(encoding="utf-8"))
         credential = data.get("users", {}).get(user_id)

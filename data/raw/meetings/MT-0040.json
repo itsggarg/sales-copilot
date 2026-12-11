@@ -1,0 +1,59 @@
+{
+  "meeting_id": "MT-0040",
+  "title": "Sunbeam Solar - Asset Forecasting evaluation",
+  "start_time": "2026-06-23T15:00:00Z",
+  "end_time": "2026-06-23T15:45:00Z",
+  "source_tool": "teams",
+  "attendees": [
+    {
+      "name": "Owen Anderson",
+      "email": "owen.anderson@yourco.example"
+    },
+    {
+      "name": "Clara Brooks",
+      "email": "clara.brooks@sunbeamsolar.example"
+    },
+    {
+      "name": "Dominic Brooks",
+      "email": "dominic.brooks@sunbeamsolar.example"
+    }
+  ],
+  "summary": "The meeting examined how Sunbeam Solar could improve outage planning and generation forecasts using Asset Forecasting. Clara Brooks required a measurable business result, while Dominic Brooks raised data residency and critical-infrastructure access and the implications for SCADA and asset management. The proposed investment is 53,000 USD, subject to the agreed scope. The group agreed to document a bounded evaluation for Sunbeam Solar Asset Forecasting with owners and a measurable checkpoint.",
+  "transcript": [
+    {
+      "speaker": "Owen Anderson",
+      "start_sec": 5,
+      "text": "Let's confirm the operational problem, the evidence needed for a decision, and the smallest useful scope for Sunbeam Solar Asset Forecasting."
+    },
+    {
+      "speaker": "Clara Brooks",
+      "start_sec": 32,
+      "text": "Our goal is to improve outage planning and generation forecasts. A pilot only makes sense if frontline teams can see that result without duplicating their work in SCADA and asset management."
+    },
+    {
+      "speaker": "Dominic Brooks",
+      "start_sec": 78,
+      "text": "The main review issue is data residency and critical-infrastructure access. We need clear access boundaries, named approvers, and a rollback path before procurement can support this."
+    },
+    {
+      "speaker": "Owen Anderson",
+      "start_sec": 126,
+      "text": "We can start read-only with one team, baseline the current process, and hold a weekly checkpoint with both business and technical owners."
+    },
+    {
+      "speaker": "Clara Brooks",
+      "start_sec": 181,
+      "text": "That is workable. Keep the first phase narrow and make the success measure visible to the sponsor group. The proposed investment is 53,000 USD, subject to the agreed scope."
+    },
+    {
+      "speaker": "Dominic Brooks",
+      "start_sec": 238,
+      "text": "Document who supplies each SCADA and asset management field and how exceptions are handled. We do not want unresolved data issues presented as reliable recommendations."
+    },
+    {
+      "speaker": "Owen Anderson",
+      "start_sec": 294,
+      "text": "The group agreed to document a bounded evaluation for Sunbeam Solar Asset Forecasting with owners and a measurable checkpoint. We will circulate the owners, dates, and decision criteria before the next checkpoint."
+    }
+  ]
+}

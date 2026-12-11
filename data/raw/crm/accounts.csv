@@ -14,3 +14,88 @@ ACC-012,Solace Hospitality Group,solacehospitality.example,Hospitality,zuri,2026
 ACC-013,Redwood Circular Materials,redwoodcircular.example,Materials and Recycling,noah,2026-07-14
 ACC-014,Mosaic Retail Labs,mosaicretail.example,Retail,leila,2026-08-02
 ACC-015,Peregrine Aerospace,peregrineaero.example,Aerospace Manufacturing,arjun,2026-08-21
+ACC-016,BrightPath Logistics,brightpathlogistics.example,Logistics,adriana,2026-01-05
+ACC-017,Cedarline Foods,cedarlinefoods.example,Food and Beverage,beatricea,2026-01-12
+ACC-018,Apex Cloudworks,apexcloudworks.example,Software,caleba,2026-01-19
+ACC-019,Silverpine Insurance,silverpineinsurance.example,Insurance,daniela,2026-01-26
+ACC-020,Riverstone Retail,riverstoneretail.example,Retail,elenaa,2026-02-02
+ACC-021,Summit Bio Labs,summitbiolabs.example,Biotechnology,faraha,2026-02-09
+ACC-022,BlueRock Construction,bluerockconstruction.example,Construction,gabriela,2026-02-16
+ACC-023,NovaWave Telecom,novawavetelecom.example,Telecommunications,hannaha,2026-02-23
+ACC-024,GreenField Agri,greenfieldagri.example,Agriculture,isaaca,2026-03-02
+ACC-025,HarborPoint Bank,harborpointbank.example,Banking,jasminea,2026-03-09
+ACC-026,ClearSky Airlines,clearskyairlines.example,Aviation,kevina,2026-03-16
+ACC-027,UrbanGrid Mobility,urbangridmobility.example,Transportation,lenaa,2026-03-23
+ACC-028,IronPeak Manufacturing,ironpeakmanufacturing.example,Manufacturing,marcusa,2026-03-30
+ACC-029,Lakeview Clinics,lakeviewclinics.example,Healthcare,noraa,2026-04-06
+ACC-030,Sunbeam Solar,sunbeamsolar.example,Energy,owena,2026-04-13
+ACC-031,Quantum Education,quantumeducation.example,Education,paulaa,2026-04-20
+ACC-032,BlueOrbit Media,blueorbitmedia.example,Media and Entertainment,quentina,2026-04-27
+ACC-033,MapleBridge Hotels,maplebridgehotels.example,Logistics,adrianb,2026-05-04
+ACC-034,Vertex Packaging,vertexpackaging.example,Food and Beverage,beatriceb,2026-05-11
+ACC-035,CivicCore Software,civiccoresoftware.example,Software,calebb,2026-05-18
+ACC-036,Atlas Cold Chain,atlascoldchain.example,Insurance,danielb,2026-05-25
+ACC-037,GoldenGrain Bakery,goldengrainbakery.example,Retail,elenab,2026-06-01
+ACC-038,NexaPath Systems,nexapathsystems.example,Biotechnology,farahb,2026-06-08
+ACC-039,Beacon Mutual,beaconmutual.example,Construction,gabrielb,2026-06-15
+ACC-040,UrbanNest Stores,urbanneststores.example,Telecommunications,hannahb,2026-06-22
+ACC-041,Helix Genomics,helixgenomics.example,Agriculture,isaacb,2026-06-29
+ACC-042,Stonebridge Builders,stonebridgebuilders.example,Banking,jasmineb,2026-01-07
+ACC-043,PulseRing Networks,pulseringnetworks.example,Aviation,kevinb,2026-01-14
+ACC-044,TerraHarvest Farms,terraharvestfarms.example,Transportation,lenab,2026-01-21
+ACC-045,SafeHarbor Capital,safeharborcapital.example,Manufacturing,marcusb,2026-01-28
+ACC-046,AeroNautical Services,aeronauticalservices.example,Healthcare,norab,2026-02-04
+ACC-047,MetroWheel Transit,metrowheeltransit.example,Energy,owenb,2026-02-11
+ACC-048,PrecisionWorks Industrial,precisionworksindustrial.example,Education,paulab,2026-02-18
+ACC-049,WellSpring Hospitals,wellspringhospitals.example,Media and Entertainment,quentinb,2026-02-25
+ACC-050,HelioPower Resources,heliopowerresources.example,Logistics,adrianc,2026-03-04
+ACC-051,LearnForward Institute,learnforwardinstitute.example,Food and Beverage,beatricec,2026-03-11
+ACC-052,SignalHouse Studios,signalhousestudios.example,Software,calebc,2026-03-18
+ACC-053,CoastalStay Resorts,coastalstayresorts.example,Insurance,danielc,2026-03-25
+ACC-054,EcoPack Solutions,ecopacksolutions.example,Retail,elenac,2026-04-01
+ACC-055,PublicSquare Technologies,publicsquaretechnologies.example,Biotechnology,farahc,2026-04-08
+ACC-056,Velocity Freightways,velocityfreightways.example,Construction,gabrielc,2026-04-15
+ACC-057,FreshTable Provisions,freshtableprovisions.example,Telecommunications,hannahc,2026-04-22
+ACC-058,DataCanvas Labs,datacanvaslabs.example,Agriculture,isaacc,2026-04-29
+ACC-059,TrustLine Assurance,trustlineassurance.example,Banking,jasminec,2026-05-06
+ACC-060,MarketSquare Retail,marketsquareretail.example,Aviation,kevinc,2026-05-13
+ACC-061,Geneva Research Works,genevaresearchworks.example,Transportation,lenac,2026-05-20
+ACC-062,BuildRight Infrastructure,buildrightinfrastructure.example,Manufacturing,marcusc,2026-05-27
+ACC-063,WavePoint Communications,wavepointcommunications.example,Healthcare,norac,2026-06-03
+ACC-064,FarmFresh Analytics,farmfreshanalytics.example,Energy,owenc,2026-06-10
+ACC-065,Anchor Savings Bank,anchorsavingsbank.example,Education,paulac,2026-06-17
+ACC-066,Runway Aviation Group,runwayaviationgroup.example,Media and Entertainment,quentinc,2026-06-24
+ACC-067,CityLink Transport,citylinktransport.example,Logistics,adriand,2026-07-01
+ACC-068,ForgeLine Industries,forgelineindustries.example,Food and Beverage,beatriced,2026-01-09
+ACC-069,CarePoint Health Network,carepointhealthnetwork.example,Software,calebd,2026-01-16
+ACC-070,RadiantWind Energy,radiantwindenergy.example,Insurance,danield,2026-01-23
+ACC-071,BrightMind Academy,brightmindacademy.example,Retail,elenad,2026-01-30
+ACC-072,StoryArc Entertainment,storyarcentertainment.example,Biotechnology,farahd,2026-02-06
+ACC-073,TravelLight Hospitality,travellighthospitality.example,Construction,gabrield,2026-02-13
+ACC-074,PackSmart Industries,packsmartindustries.example,Telecommunications,hannahd,2026-02-20
+ACC-075,GovConnect Services,govconnectservices.example,Agriculture,isaacd,2026-02-27
+ACC-076,TransGlobal Shipping,transglobalshipping.example,Banking,jasmined,2026-03-06
+ACC-077,NutriBlend Foods,nutriblendfoods.example,Aviation,kevind,2026-03-13
+ACC-078,CloudNine Software,cloudninesoftware.example,Transportation,lenad,2026-03-20
+ACC-079,SecureSure Group,securesuregroup.example,Manufacturing,marcusd,2026-03-27
+ACC-080,ShopLocal Commerce,shoplocalcommerce.example,Healthcare,norad,2026-04-03
+ACC-081,BioNova Therapeutics,bionovatherapeutics.example,Energy,owend,2026-04-10
+ACC-082,Landmark Civil Works,landmarkcivilworks.example,Education,paulad,2026-04-17
+ACC-083,ConnectFiber Telecom,connectfibertelecom.example,Media and Entertainment,quentind,2026-04-24
+ACC-084,AgriNova Cooperative,agrinovacooperative.example,Logistics,adriane,2026-05-01
+ACC-085,FinTrust Services,fintrustservices.example,Food and Beverage,beatricee,2026-05-08
+ACC-086,SkyBridge Airways,skybridgeairways.example,Software,calebe,2026-05-15
+ACC-087,MoveSmart Logistics,movesmartlogistics.example,Insurance,daniele,2026-05-22
+ACC-088,SteelValley Manufacturing,steelvalleymanufacturing.example,Retail,elenae,2026-05-29
+ACC-089,MediCare Alliance,medicarealliance.example,Biotechnology,farahe,2026-06-05
+ACC-090,PowerUp Renewables,poweruprenewables.example,Construction,gabriele,2026-06-12
+ACC-091,EduSphere Learning,eduspherelearning.example,Telecommunications,hannahe,2026-06-19
+ACC-092,Visionary Media Group,visionarymediagroup.example,Agriculture,isaace,2026-06-26
+ACC-093,GrandView Hotels,grandviewhotels.example,Banking,jasminee,2026-07-03
+ACC-094,GreenWrap Packaging,greenwrappackaging.example,Aviation,kevine,2026-01-11
+ACC-095,CityWorks Platforms,cityworksplatforms.example,Transportation,lenae,2026-01-18
+ACC-096,PacificCargo Lines,pacificcargolines.example,Manufacturing,marcuse,2026-01-25
+ACC-097,FarmersMarket Foods,farmersmarketfoods.example,Healthcare,norae,2026-02-01
+ACC-098,AppLayer Technologies,applayertechnologies.example,Energy,owene,2026-02-08
+ACC-099,CoverageOne Insurance,coverageoneinsurance.example,Education,paulae,2026-02-15
+ACC-100,CinemaWave Productions,cinemawaveproductions.example,Media and Entertainment,quentine,2026-02-22

@@ -43,6 +43,7 @@ _HINT_STAGES = {
     "closed_won": "Closed Won",
     "closed_won_in_range": "Closed Won",
 }
+_CANNED_SQL_HINTS = {"closed_outcome_comparison", *_HINT_STAGES}
 
 # Node types worth turning into prompt facts. Emails and meetings are left out because
 # their content already arrives through the vector chunks, and listing every one bloats the prompt.
@@ -171,8 +172,12 @@ def retrieve_structured(plan: QueryPlan) -> list[dict]:
         for opportunity in opportunities:
             rows.extend(_tag(sql_store.get_opportunity_timeline(opportunity["opportunity_id"]), "opportunity_timeline"))
 
-    # Free-form fallback for structured questions the canned queries cannot express.
-    if _ENABLE_TEXT_TO_SQL and plan.route in ("structured", "hybrid") and not plan.sql_hint:
+    # Free-form fallback whenever the hint has no complete canned implementation.
+    if (
+        _ENABLE_TEXT_TO_SQL
+        and plan.route in ("structured", "hybrid")
+        and plan.sql_hint not in _CANNED_SQL_HINTS
+    ):
         try:
             query_rows = sql_store.text_to_sql(plan.query, list(plan.account_ids))
             if query_rows:
@@ -332,7 +337,9 @@ def _relationship_conflict_insights(plan: QueryPlan) -> list[dict[str, Any]]:
         return str((node or {}).get("name") or "an entity")
 
     results = []
-    for conflict in sql_store.get_memory_conflicts(plan.account_ids):
+    for conflict in sql_store.get_memory_conflicts(
+        plan.account_ids, insight_type="relationship"
+    ):
         if conflict["insight_type"] != "relationship":
             continue
         subject_name = entity_name(conflict["subject"])
@@ -401,7 +408,7 @@ def retrieve(plan: QueryPlan) -> RetrievedContext:
     recommendation_request = is_recommendation_request(plan.query)
 
     # Each retriever is isolated: one failing store should not sink the whole answer.
-    if route in ("structured", "hybrid") or (recommendation_request and plan.sql_hint):
+    if route in ("structured", "hybrid") or recommendation_request:
         try:
             ctx.sql_rows = retrieve_structured(plan)
         except Exception:

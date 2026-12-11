@@ -3,6 +3,29 @@ import settings
 from src.web.chat_store import ChatStore
 
 
+def test_recent_turns_and_page_messages_use_bounded_latest_results(tmp_path):
+    store = ChatStore(tmp_path / "chat.sqlite3")
+    conversation = store.create_conversation("alice")
+    for index in range(12):
+        store.append_message(
+            "alice", conversation["conversation_id"], "user", f"question {index}"
+        )
+        store.append_message(
+            "alice", conversation["conversation_id"], "assistant", f"answer {index}"
+        )
+
+    recent = store.recent_turns("alice", conversation["conversation_id"], 3)
+    page = store.list_messages("alice", conversation["conversation_id"], limit=4)
+
+    assert recent == [
+        {"user": f"question {index}", "assistant": f"answer {index}"}
+        for index in range(9, 12)
+    ]
+    assert [message["content"] for message in page] == [
+        "question 10", "answer 10", "question 11", "answer 11"
+    ]
+
+
 def test_wipe_chat_history_confirms_and_deletes_all_users_only(tmp_path, monkeypatch, capsys):
     chat_path = tmp_path / "chat.sqlite3"
     monkeypatch.setattr(settings, "CHAT_DB_PATH", chat_path)

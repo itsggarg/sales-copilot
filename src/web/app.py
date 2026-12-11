@@ -13,7 +13,7 @@ from markupsafe import Markup
 import settings
 from src.inference.conversation_summarizer import summarize_recent_conversation
 from src.pipelines import query_pipeline
-from src.query.input_guardrails import load_user
+from src.query.input_guardrails import check_pii, load_user
 from src.query.intent_router import query_references_conversation
 from src.web.auth import ensure_credentials, verify_credentials
 from src.web.chat_store import ChatStore
@@ -66,9 +66,11 @@ def create_app(test_config: dict | None = None) -> Flask:
         CREDENTIALS_PATH=str(store_dir / "web_credentials.json"),
         USERS_PATH=str(settings.USERS_PATH),
         MAX_CONTENT_LENGTH=settings.MAX_HTTP_CONTENT_BYTES,
+        MAX_CHAT_MESSAGE_CHARS=settings.MAX_CHAT_MESSAGE_CHARS,
         SESSION_COOKIE_HTTPONLY=True,
         SESSION_COOKIE_SAMESITE="Lax",
         SESSION_COOKIE_SECURE=settings.FLASK_COOKIE_SECURE,
+        WEB_BOOTSTRAP_PASSWORD=settings.WEB_BOOTSTRAP_PASSWORD,
     )
     if test_config:
         app.config.update(test_config)
@@ -76,10 +78,13 @@ def create_app(test_config: dict | None = None) -> Flask:
     app.jinja_env.filters["markdown"] = _render_markdown
 
     chat_store = ChatStore(Path(app.config["CHAT_DB_PATH"]))
-    ensure_credentials(
+    generated_passwords = ensure_credentials(
         Path(app.config["USERS_PATH"]),
         Path(app.config["CREDENTIALS_PATH"]),
+        bootstrap_password=app.config.get("WEB_BOOTSTRAP_PASSWORD"),
     )
+    for user_id, password in generated_passwords.items():
+        logger.warning("Generated local web password for %s: %s", user_id, password)
     app.extensions["chat_store"] = chat_store
 
     @app.before_request
@@ -128,6 +133,7 @@ def create_app(test_config: dict | None = None) -> Flask:
         messages = chat_store.list_messages(
             g.current_user.user_id,
             conversation["conversation_id"],
+            limit=int(getattr(settings, "CHAT_PAGE_MESSAGE_LIMIT", 200)),
         )
         return render_template(
             "chat.html",
@@ -197,6 +203,9 @@ def create_app(test_config: dict | None = None) -> Flask:
             )
             return redirect(url_for("index"))
 
+        # Store and process only the masked form; older history is masked again
+        # by the summarizer before any provider call.
+        message = check_pii(message).sanitized_text
         conversation = current_conversation()
         conversation_id = conversation["conversation_id"]
         user_id = g.current_user.user_id
@@ -207,12 +216,13 @@ def create_app(test_config: dict | None = None) -> Flask:
         )
         chat_store.append_message(user_id, conversation_id, "user", message)
 
+        summary = ""
+        if query_references_conversation(message):
+            try:
+                summary = summarize_recent_conversation(recent_turns)
+            except Exception:
+                logger.exception("Conversation summary failed; continuing without it")
         try:
-            summary = (
-                summarize_recent_conversation(recent_turns)
-                if query_references_conversation(message)
-                else ""
-            )
             result = query_pipeline.answer_query(
                 message,
                 user_id,

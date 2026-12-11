@@ -275,19 +275,29 @@ def _stamp_chunk(chunk: Chunk, record: RawRecord, link: dict[str, str | None]) -
 
 
 def _chunks_for(records: list[RawRecord], links: dict[str, dict[str, str | None]]) -> list[Chunk]:
-    chunks: list[Chunk] = []
-    for record in records:
-        if record.source_type not in _UNSTRUCTURED_TYPES:
-            continue
-        try:
-            pieces = chunker.chunk_record(_chunk_view(record))
-        except ValueError as exc:  # e.g. record without a timestamp: skip it, keep ingesting
-            logger.warning("Skipping chunks for %s: %s", record.record_id, exc)
-            continue
-        link = links.get(record.record_id) or {}
-        for chunk in pieces:
-            _stamp_chunk(chunk, record, link)
-        chunks.extend(pieces)
+    targets = [record for record in records if record.source_type in _UNSTRUCTURED_TYPES]
+    views = [_chunk_view(record) for record in targets]
+    try:
+        chunks = chunker.chunk_all(views)
+    except ValueError:
+        # Preserve record-level isolation when one malformed record has no timestamp.
+        chunks = []
+        for record, view in zip(targets, views):
+            try:
+                chunks.extend(chunker.chunk_all([view]))
+            except ValueError as exc:
+                logger.warning("Skipping chunks for %s: %s", record.record_id, exc)
+
+    tuple_links = {
+        record_id: (link.get("account_id"), link.get("opportunity_id"))
+        for record_id, link in links.items()
+    }
+    chunks = entity_resolver.link_unstructured_to_entities(chunks, tuple_links)
+    records_by_id = {record.record_id: record for record in targets}
+    for chunk in chunks:
+        record = records_by_id.get(chunk.source_record_id)
+        if record is not None:
+            _stamp_chunk(chunk, record, links.get(record.record_id) or {})
     return chunks
 
 
@@ -387,11 +397,17 @@ def _write_files(
 
     with _stage(timings, "write_sql"):
         # Links go in record.metadata (always works) and as a `links` kwarg (if upsert_records takes it).
+        # world.links values are dicts {account_id, opportunity_id}; upsert_records expects
+        # tuples (account_id, opportunity_id), so convert at the call site.
         sql_records = [
             _clone_with_metadata(r, world.links[r.record_id]) if r.record_id in world.links else r
             for r in targets
         ]
-        _call(sql_store.upsert_records, sql_records, links=world.links)
+        links_tuples = {
+            rid: (l["account_id"], l["opportunity_id"])
+            for rid, l in world.links.items()
+        }
+        _call(sql_store.upsert_records, sql_records, links=links_tuples)
         for rel in sorted(files):
             sql_store.record_source_file(rel, world.hashes[rel])
 
@@ -489,8 +505,7 @@ def _save_manifest(hashes: dict[str, str], previous: dict, written: set[str]) ->
 def _wipe_everything() -> None:
     sql_store.wipe_all(preserve_memory=True)
     vector_store.wipe_all()
-    graph_path = Path(getattr(settings, "GRAPH_PATH", Path(settings.STORE_DIR) / "graph.json"))
-    graph_path.unlink(missing_ok=True)
+    knowledge_graph.wipe_all()
     Path(settings.MANIFEST_PATH).unlink(missing_ok=True)
 
 
@@ -565,13 +580,15 @@ def full_rebuild() -> RefreshSummary:
     raw_dir = Path(settings.RAW_DIR)
     _require_raw_dir(raw_dir)
 
+    # Parse and validate the complete input before destroying a working store.
+    hashes = _hash_current_files(raw_dir)
+    world = _build_world(raw_dir, hashes, timings)
+
     with _stage(timings, "wipe"):
         _wipe_everything()
         sql_store.init_db()
         vector_store.init_collection()
 
-    hashes = _hash_current_files(raw_dir)
-    world = _build_world(raw_dir, hashes, timings)
     sql_store.retract_missing_memory_sources(set(hashes))
     warnings: list[str] = []
     chunk_count = _call(
@@ -615,11 +632,8 @@ def incremental_refresh() -> RefreshSummary:
     changes = change_detector.detect_changes(raw_dir)
     new, modified, deleted = set(changes.new), set(changes.modified), set(changes.deleted)
     raw_changes = new | modified | deleted
-    memory_backfill: set[str] = set()
-    if not raw_changes:
-        memory_backfill = sql_store.get_stale_memory_sources(
-            _hash_current_files(raw_dir)
-        )
+    current_hashes = _hash_current_files(raw_dir)
+    memory_backfill = sql_store.get_stale_memory_sources(current_hashes)
     if not raw_changes and not memory_backfill:
         logger.info("no changes detected")
         return _make_summary(
@@ -631,6 +645,11 @@ def incremental_refresh() -> RefreshSummary:
 
     previous = change_detector.load_manifest()
 
+    # A malformed changed file must not cause its valid stored version (or any
+    # other store data) to be deleted first.
+    hashes = current_hashes
+    world = _build_world(raw_dir, hashes, timings)
+
     with _stage(timings, "delete"):
         sql_store.init_db()
         vector_store.init_collection()
@@ -638,9 +657,6 @@ def incremental_refresh() -> RefreshSummary:
             deleted | modified,
             retracted_files=deleted,
         )
-
-    hashes = _hash_current_files(raw_dir)
-    world = _build_world(raw_dir, hashes, timings)
 
     to_write = new | modified
     with _stage(timings, "relink_check"):
@@ -671,8 +687,18 @@ def incremental_refresh() -> RefreshSummary:
         memory_only=memory_only,
         warnings=warnings,
     )
+    memory_retry = memory_backfill - to_write
+    if memory_retry:
+        _call(
+            _write_files,
+            world,
+            memory_retry,
+            timings,
+            memory_only=True,
+            warnings=warnings,
+        )
     _write_graph(world, timings)
-    _save_manifest(hashes, previous=previous, written=to_write)
+    _save_manifest(hashes, previous=previous, written=to_write | memory_retry)
 
     return _make_summary(
         mode="incremental",

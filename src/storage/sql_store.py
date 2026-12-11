@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 import re
 import sqlite3
+import threading
 import time
 import unicodedata
 import uuid
@@ -22,6 +23,8 @@ from schemas import RawRecord
 from src.utils.logger import get_logger
 
 logger = get_logger(__name__)
+_SCHEMA_INITIALIZED: set[str] = set()
+_SCHEMA_INIT_LOCK = threading.Lock()
 
 # Children before parents, so deletes never leave orphans mid-way.
 _TABLES = (
@@ -457,13 +460,21 @@ def _table_names(conn: sqlite3.Connection) -> set[str]:
 
 
 def init_db() -> None:
-    """Create structured sales tables, versioned memory tables, and indexes if missing."""
-    conn = _connect(read_only=False)
-    try:
-        conn.executescript(_DDL)
-        conn.commit()
-    finally:
-        conn.close()
+    """Create the schema once per database path in this process."""
+    path = _db_path().resolve()
+    key = str(path)
+    if key in _SCHEMA_INITIALIZED and path.exists():
+        return
+    with _SCHEMA_INIT_LOCK:
+        if key in _SCHEMA_INITIALIZED and path.exists():
+            return
+        conn = _connect(read_only=False)
+        try:
+            conn.executescript(_DDL)
+            conn.commit()
+        finally:
+            conn.close()
+        _SCHEMA_INITIALIZED.add(key)
 
 def wipe_all(preserve_memory: bool = False) -> None:
     """Clear generated SQL data and indexes, optionally retaining memory history."""
@@ -494,6 +505,8 @@ def wipe_all(preserve_memory: bool = False) -> None:
         conn.commit()
     finally:
         conn.close()
+    # wipe_all drops and recreates indexes, so the one-time initializer must run again.
+    _SCHEMA_INITIALIZED.discard(str(_db_path().resolve()))
     init_db()
 
 
@@ -1194,8 +1207,9 @@ def get_memory_insights(
 def get_memory_conflicts(
     account_ids: list[str],
     limit: int = 100,
+    insight_type: str | None = None,
 ) -> list[dict[str, Any]]:
-    """List current conflicting claims that a user is allowed to review."""
+    """List current conflicting claims, optionally restricted to one insight type."""
     scope_sql, scope_params = _account_scope_clause(account_ids)
     if scope_sql.endswith("1 = 0"):
         return []
@@ -1204,6 +1218,9 @@ def get_memory_conflicts(
     try:
         sql = "SELECT * FROM memory_entries WHERE status = 'current'"
         params: list[Any] = []
+        if insight_type:
+            sql += " AND insight_type = ?"
+            params.append(insight_type)
         if scope_sql:
             sql += scope_sql
             params.extend(scope_params)

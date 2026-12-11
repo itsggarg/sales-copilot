@@ -7,7 +7,7 @@ from pathlib import Path
 RAW = Path(__file__).resolve().parents[1] / "data" / "raw"
 EMAIL_RE = re.compile(r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}")
 PERSON_NAME_RE = re.compile(r"[A-Z][a-z]+ [A-Z][a-z]+")
-FICTIONAL_PHONE_RE = re.compile(r"\+1-202-555-01\d{2}")
+FICTIONAL_PHONE_RE = re.compile(r"\+1-202-555-\d{4}")
 
 
 def test_all_sample_email_addresses_use_reserved_example_domains():

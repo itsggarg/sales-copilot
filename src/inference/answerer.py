@@ -5,11 +5,7 @@ import re
 
 import settings
 from schemas import StructuredAnswer
-from src.llm.client import chat, chat_json
-from src.query.prompt_builder import NOT_FOUND_MESSAGE
-from src.utils.logger import get_logger
-
-logger = get_logger(__name__)
+from src.llm.client import chat_json
 
 # Some free-tier / local reasoning models prepend their chain of thought in <think> tags.
 # An unclosed tag (truncated output) is removed to the end of the text.
@@ -38,62 +34,6 @@ def _with_output_budget(
     else:
         budgeted.insert(0, {"role": "system", "content": instruction})
     return budgeted
-
-
-def generate_answer(messages: list[dict[str, str]]) -> str:
-    """Generate an answer, retrying once with a larger cap if the provider truncates it.
-
-    Reasoning blocks (<think>...</think>) are stripped. An empty reply becomes the standard
-    "not found" message so downstream guardrails always get text. Provider errors (after the
-    client's own retries) are not caught here; the pipeline decides how to report them."""
-    max_tokens = max(1, int(getattr(settings, "ANSWER_MAX_TOKENS", 2500)))
-    response = chat(
-        "answer_llm",
-        _with_output_budget(messages, max_tokens),
-        temperature=0.1,
-        max_tokens=max_tokens,
-        return_finish_reason=True,
-    )
-    if isinstance(response, tuple):
-        raw, finish_reason = response
-    else:
-        raw, finish_reason = response, None
-
-    retry_max_tokens = max_tokens
-    if str(finish_reason or "").lower() == "length":
-        retry_max_tokens = max(
-            max_tokens,
-            int(getattr(settings, "ANSWER_RETRY_MAX_TOKENS", 5000)),
-        )
-        if retry_max_tokens > max_tokens:
-            logger.warning(
-                "answer_llm reached the %d-token limit; retrying with %d tokens",
-                max_tokens,
-                retry_max_tokens,
-            )
-            response = chat(
-                "answer_llm",
-                _with_output_budget(messages, retry_max_tokens),
-                temperature=0.1,
-                max_tokens=retry_max_tokens,
-                return_finish_reason=True,
-            )
-            if isinstance(response, tuple):
-                raw, finish_reason = response
-            else:
-                raw, finish_reason = response, None
-
-    answer = _THINK_RE.sub("", raw or "").strip()
-    if not answer:
-        logger.warning("answer_llm returned an empty reply; using the not-found message")
-        return NOT_FOUND_MESSAGE
-    if str(finish_reason or "").lower() == "length":
-        logger.warning("answer_llm reached the %d-token retry limit; response may be incomplete", retry_max_tokens)
-        answer += (
-            "\n\n[This answer may be incomplete because the model reached its output limit. "
-            "Try a narrower question.]"
-        )
-    return answer
 
 
 def generate_structured_answer(messages: list[dict[str, str]]) -> StructuredAnswer:

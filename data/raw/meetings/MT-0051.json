@@ -1,0 +1,59 @@
+{
+  "meeting_id": "MT-0051",
+  "title": "Helix Genomics - Crop Planning Analytics evaluation",
+  "start_time": "2026-09-19T15:00:00Z",
+  "end_time": "2026-09-19T15:45:00Z",
+  "source_tool": "zoom",
+  "attendees": [
+    {
+      "name": "Isaac Bennett",
+      "email": "isaac.bennett@yourco.example"
+    },
+    {
+      "name": "Quinn Carter",
+      "email": "quinn.carter@helixgenomics.example"
+    },
+    {
+      "name": "Rachel Carter",
+      "email": "rachel.carter@helixgenomics.example"
+    }
+  ],
+  "summary": "The meeting examined how Helix Genomics could improve yield planning and input purchasing using Crop Planning Analytics. Quinn Carter required a measurable business result, while Rachel Carter raised seasonal timing and sparse field histories and the implications for farm management and weather feeds. Commercials will wait until the evaluation scope is clear. The group agreed to document a bounded evaluation for Helix Genomics Crop Planning Analytics with owners and a measurable checkpoint.",
+  "transcript": [
+    {
+      "speaker": "Isaac Bennett",
+      "start_sec": 5,
+      "text": "Let's confirm the operational problem, the evidence needed for a decision, and the smallest useful scope for Helix Genomics Crop Planning Analytics."
+    },
+    {
+      "speaker": "Quinn Carter",
+      "start_sec": 32,
+      "text": "Our goal is to improve yield planning and input purchasing. A pilot only makes sense if frontline teams can see that result without duplicating their work in farm management and weather feeds."
+    },
+    {
+      "speaker": "Rachel Carter",
+      "start_sec": 78,
+      "text": "The main review issue is seasonal timing and sparse field histories. We need clear access boundaries, named approvers, and a rollback path before procurement can support this."
+    },
+    {
+      "speaker": "Isaac Bennett",
+      "start_sec": 126,
+      "text": "We can start read-only with one team, baseline the current process, and hold a weekly checkpoint with both business and technical owners."
+    },
+    {
+      "speaker": "Quinn Carter",
+      "start_sec": 181,
+      "text": "That is workable. Keep the first phase narrow and make the success measure visible to the sponsor group. Commercials will wait until the evaluation scope is clear."
+    },
+    {
+      "speaker": "Rachel Carter",
+      "start_sec": 238,
+      "text": "Document who supplies each farm management and weather feeds field and how exceptions are handled. We do not want unresolved data issues presented as reliable recommendations."
+    },
+    {
+      "speaker": "Isaac Bennett",
+      "start_sec": 294,
+      "text": "The group agreed to document a bounded evaluation for Helix Genomics Crop Planning Analytics with owners and a measurable checkpoint. We will circulate the owners, dates, and decision criteria before the next checkpoint."
+    }
+  ]
+}

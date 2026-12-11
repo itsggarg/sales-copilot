@@ -5,6 +5,33 @@ from src.llm import client as llm_client
 from src.llm.client import _raise_for_provider_status
 
 
+def test_embeddings_batch_misses_and_cache_repeated_queries(monkeypatch):
+    calls = []
+
+    class Vector:
+        def __init__(self, value):
+            self.value = value
+
+        def tolist(self):
+            return self.value
+
+    class Model:
+        def encode(self, texts, **_kwargs):
+            calls.append(list(texts))
+            return [Vector([float(len(text)), 1.0]) for text in texts]
+
+    monkeypatch.setattr(llm_client, "_get_embedder", lambda: Model())
+    monkeypatch.setattr(llm_client.llm_config, "get_embedding_model_name", lambda: "test-model")
+    llm_client._EMBED_CACHE.clear()
+
+    first = llm_client.embed(["Figma", "Northwind", "Figma"])
+    second = llm_client.embed(["Figma"])
+
+    assert calls == [["Figma", "Northwind"]]
+    assert first == [[5.0, 1.0], [9.0, 1.0], [5.0, 1.0]]
+    assert second == [[5.0, 1.0]]
+
+
 def test_provider_http_error_includes_safe_provider_message():
     response = requests.Response()
     response.status_code = 403

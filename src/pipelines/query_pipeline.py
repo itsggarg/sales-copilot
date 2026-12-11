@@ -15,6 +15,7 @@ from src.inference.output_guardrails import (
     ACTION_LIMITATION_MESSAGE,
     run_output_guardrails,
 )
+from src.query.domain_guardrails import DOMAIN_REJECTION_MESSAGE
 from src.query.input_guardrails import load_user, run_input_guardrails
 from src.query.intent_router import build_query_plan
 from src.query.prompt_builder import (
@@ -212,11 +213,19 @@ def answer_query(
         t = time.perf_counter()
         context = synthesize(retrieved)
         if plan.conversation_summary:
-            context.conversation_summary = filter_summary_for_query(
-                clean_query,
-                plan.conversation_summary,
-                context,
-            )
+            try:
+                context.conversation_summary = filter_summary_for_query(
+                    clean_query,
+                    plan.conversation_summary,
+                    context,
+                )
+            except Exception as exc:
+                logger.warning(
+                    "Conversation memory filter skipped (%s): %s",
+                    type(exc).__name__,
+                    exc,
+                )
+                context.conversation_summary = ""
             if context.conversation_summary:
                 context = rank_and_trim(context, settings.PROMPT_TOKEN_BUDGET)
         messages = build_prompt(clean_query, context)
@@ -242,7 +251,9 @@ def answer_query(
             strip_source_citations(draft.follow_up_question)
             if draft.follow_up_question else None
         )
-        if final_answer in {ACCESS_DENIED_MESSAGE, ACTION_LIMITATION_MESSAGE}:
+        if final_answer in {
+            ACCESS_DENIED_MESSAGE, ACTION_LIMITATION_MESSAGE, DOMAIN_REJECTION_MESSAGE
+        }:
             response_status = "blocked"
             follow_up = None
         elif draft.status == "insufficient_information" or final_answer == NOT_FOUND_MESSAGE:
@@ -261,7 +272,7 @@ def answer_query(
                               f"pipeline_error: {type(exc).__name__}")
 
     # A refused answer must not leak the passages it was built from.
-    if final_answer == ACCESS_DENIED_MESSAGE:
+    if final_answer in {ACCESS_DENIED_MESSAGE, DOMAIN_REJECTION_MESSAGE}:
         sources = []
 
     result = AnswerResult(

@@ -29,3 +29,23 @@ OPP-027,ACC-014,CON-027,Demand Planning Suite,218000,USD,Proposal,2026-08-05,202
 OPP-028,ACC-014,CON-028,Store Operations Insights,79000,USD,Closed Won,2026-08-10,2026-10-11,2026-10-11T16:20:00Z,leila,
 OPP-029,ACC-015,CON-029,Supplier Risk Intelligence,485000,USD,Negotiation,2026-08-24,2027-01-13,2026-10-28T16:20:00Z,arjun,
 OPP-030,ACC-015,CON-030,Maintenance Readiness Pilot,126000,USD,Closed Lost,2026-08-29,2026-10-30,2026-10-30T16:20:00Z,arjun,export-control review extended beyond program window
+OPP-031,ACC-016,CON-031,BrightPath Logistics Route Intelligence,45000,USD,Prospecting,2026-01-05,2026-08-03,2026-02-16T16:00:00Z,adriana,
+OPP-032,ACC-017,CON-033,Cedarline Foods Demand Planning,92000,USD,Qualification,2026-01-12,2026-08-10,2026-02-23T16:00:00Z,beatricea,
+OPP-033,ACC-018,CON-035,Apex Cloudworks Customer Health Analytics,139000,USD,Proposal,2026-01-19,2026-08-17,2026-03-02T16:00:00Z,caleba,
+OPP-034,ACC-019,CON-037,Silverpine Insurance Claims Workflow Automation,186000,USD,Negotiation,2026-01-26,2026-08-24,2026-03-09T16:00:00Z,daniela,
+OPP-035,ACC-020,CON-039,Riverstone Retail Store Performance Analytics,233000,EUR,Closed Won,2026-02-02,2026-04-08,2026-04-08T16:00:00Z,elenaa,
+OPP-036,ACC-021,CON-041,Summit Bio Labs Research Operations Portal,280000,USD,Prospecting,2026-02-09,2026-09-07,2026-03-23T16:00:00Z,faraha,
+OPP-037,ACC-022,CON-043,BlueRock Construction Project Risk Intelligence,327000,USD,Qualification,2026-02-16,2026-09-14,2026-03-30T16:00:00Z,gabriela,
+OPP-038,ACC-023,CON-045,NovaWave Telecom Network Service Assurance,374000,GBP,Proposal,2026-02-23,2026-09-21,2026-04-06T16:00:00Z,hannaha,
+OPP-039,ACC-024,CON-047,GreenField Agri Crop Planning Analytics,421000,USD,Negotiation,2026-03-02,2026-09-28,2026-04-13T16:00:00Z,isaaca,
+OPP-040,ACC-025,CON-049,HarborPoint Bank Client Onboarding Automation,468000,USD,Closed Lost,2026-03-09,2026-05-13,2026-05-13T16:00:00Z,jasminea,auditability and exception handling
+OPP-041,ACC-026,CON-051,ClearSky Airlines Maintenance Planning Portal,515000,USD,Qualification,2026-03-16,2026-10-12,2026-04-27T16:00:00Z,kevina,
+OPP-042,ACC-027,CON-053,UrbanGrid Mobility Fleet Utilization Analytics,562000,USD,Proposal,2026-03-23,2026-10-19,2026-05-04T16:00:00Z,lenaa,
+OPP-043,ACC-028,CON-055,IronPeak Manufacturing Plant Performance Intelligence,609000,USD,Negotiation,2026-03-30,2026-10-26,2026-05-11T16:00:00Z,marcusa,
+OPP-044,ACC-029,CON-057,Lakeview Clinics Care Coordination Analytics,656000,EUR,Closed Won,2026-04-06,2026-06-10,2026-06-10T16:00:00Z,noraa,
+OPP-045,ACC-030,CON-059,Sunbeam Solar Asset Forecasting,53000,USD,Prospecting,2026-04-13,2026-11-09,2026-05-25T16:00:00Z,owena,
+OPP-046,ACC-031,CON-061,Quantum Education Student Success Workflow,100000,USD,Qualification,2026-04-20,2026-11-16,2026-06-01T16:00:00Z,paulaa,
+OPP-047,ACC-032,CON-063,BlueOrbit Media Audience Revenue Insights,147000,USD,Proposal,2026-04-27,2026-11-23,2026-06-08T16:00:00Z,quentina,
+OPP-048,ACC-033,CON-065,MapleBridge Hotels Route Intelligence,194000,USD,Negotiation,2026-05-04,2026-11-30,2026-06-15T16:00:00Z,adrianb,
+OPP-049,ACC-034,CON-067,Vertex Packaging Demand Planning,241000,GBP,Closed Lost,2026-05-11,2026-07-15,2026-07-15T16:00:00Z,beatriceb,seasonal demand and inconsistent SKU histories
+OPP-050,ACC-035,CON-069,CivicCore Software Customer Health Analytics,288000,USD,Proposal,2026-05-18,2026-12-14,2026-06-29T16:00:00Z,calebb,

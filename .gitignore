@@ -1,8 +1,10 @@
 .env
 .env.*
+!.env.example
 data/store/*
 !data/store/.gitkeep
 .pytest_cache/
+.review/
 __pycache__/
 *.pyc
 .venv/

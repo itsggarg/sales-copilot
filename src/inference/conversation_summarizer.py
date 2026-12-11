@@ -7,6 +7,7 @@ from xml.sax.saxutils import escape
 
 import settings
 from schemas import RetrievedContext
+from src.ingestion.cleaner import strip_pii_and_noise
 from src.llm.client import chat, chat_json
 
 
@@ -18,7 +19,8 @@ def summarize_recent_conversation(turns: list[dict[str, str]]) -> str:
         return ""
 
     exchange_text = "\n\n".join(
-        f"User: {turn.get('user', '').strip()}\nAssistant: {turn.get('assistant', '').strip()}"
+        f"User: {strip_pii_and_noise(turn.get('user', '').strip())}\n"
+        f"Assistant: {strip_pii_and_noise(turn.get('assistant', '').strip())}"
         for turn in recent
     )
     messages = [
@@ -56,7 +58,7 @@ def filter_summary_for_query(
     context: RetrievedContext,
 ) -> str:
     """Keep only query-relevant memory not already covered by retrieved context."""
-    candidate = (summary or "").strip()
+    candidate = strip_pii_and_noise((summary or "").strip())
     if not candidate:
         return ""
 
@@ -65,7 +67,9 @@ def filter_summary_for_query(
         *(json.dumps(row, ensure_ascii=False, default=str) for row in context.sql_rows),
         *(chunk.text for chunk in context.chunks),
     ]
-    retrieved_text = "\n".join(str(item) for item in retrieved_items if item)
+    retrieved_text = strip_pii_and_noise(
+        "\n".join(str(item) for item in retrieved_items if item)
+    )
     if not retrieved_text:
         retrieved_text = "(No current evidence was retrieved.)"
 
@@ -85,7 +89,7 @@ def filter_summary_for_query(
         {
             "role": "user",
             "content": (
-                f"<current_question>{escape(query.strip())}</current_question>\n"
+                f"<current_question>{escape(strip_pii_and_noise(query.strip()))}</current_question>\n"
                 f"<memory_candidate>{escape(candidate)}</memory_candidate>\n"
                 f"<retrieved_context>{escape(retrieved_text)}</retrieved_context>"
             ),

@@ -329,6 +329,32 @@ def strip_pii_and_noise(text: str) -> str:
 # RECORD NORMALIZATION
 # ---------------------------------------------------------
 
+def _normalize_metadata_value(key: str, value: Any) -> Any:
+    """Recursively normalize loader metadata using the record field rules."""
+    email_domain_fields = {"email", "sender", "from_addr", "to_addr", "domain", "website"}
+    email_list_fields = {"to", "cc", "bcc", "recipients", "emails"}
+    date_fields = {
+        "sent_at", "received_at", "created_at", "updated_at", "timestamp", "date",
+        "start_time", "end_time", "changed_at",
+    }
+    if isinstance(value, dict):
+        return {k: _normalize_metadata_value(str(k), v) for k, v in value.items()}
+    if isinstance(value, list):
+        items = [_normalize_metadata_value(key, item) for item in value]
+        if key in email_list_fields:
+            return [item.strip().lower() if isinstance(item, str) else item for item in items]
+        return items
+    if isinstance(value, tuple):
+        return tuple(_normalize_metadata_value(key, item) for item in value)
+    if isinstance(value, str):
+        value = value.strip()
+        if key in email_domain_fields:
+            return _normalize_email_or_domain(value)
+        if key in date_fields and value:
+            return _to_iso_utc(value)
+    return value
+
+
 def normalize_record(record: RawRecord) -> RawRecord:
     """
     Normalize record fields.
@@ -412,6 +438,13 @@ def normalize_record(record: RawRecord) -> RawRecord:
             if value is not None:
                 updates[field] = _to_iso_utc(value)
 
+    metadata = getattr(record, "metadata", None)
+    if isinstance(metadata, dict):
+        updates["metadata"] = {
+            str(key): _normalize_metadata_value(str(key), value)
+            for key, value in metadata.items()
+        }
+
     return _clone_record(record, updates)
 
 
@@ -467,6 +500,28 @@ def clean_all(
                     text_updates[field] = (
                         strip_pii_and_noise(value)
                     )
+
+            metadata = dict(getattr(norm, "metadata", None) or {})
+            for field in (*text_fields, "title", "summary"):
+                value = metadata.get(field)
+                if isinstance(value, str):
+                    metadata[field] = strip_pii_and_noise(value)
+
+            turns = metadata.get("transcript_turns")
+            if isinstance(turns, list):
+                clean_turns = []
+                for turn in turns:
+                    if not isinstance(turn, dict):
+                        clean_turns.append(turn)
+                        continue
+                    clean_turn = dict(turn)
+                    for field in ("text", "content"):
+                        if isinstance(clean_turn.get(field), str):
+                            clean_turn[field] = strip_pii_and_noise(clean_turn[field])
+                    clean_turns.append(clean_turn)
+                metadata["transcript_turns"] = clean_turns
+
+            text_updates["metadata"] = metadata
 
             if text_updates:
                 norm = _clone_record(

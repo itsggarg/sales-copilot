@@ -18,6 +18,7 @@
       "email": "tom.becker@northwind.example"
     }
   ],
+  "summary": "Northwind requested an analytics add-on quote below $60k for the Q1 budget, covering fleet-utilization and fuel-cost dashboards. Bob Chen confirmed those dashboards are standard, while custom reports would cost extra. The team also agreed to include scheduled Snowflake and S3 export options in the proposal, with the quote due by the end of the following week.",
   "transcript": [
     {
       "speaker": "Bob Chen",

@@ -127,3 +127,37 @@ def test_retrieval_uses_text_to_sql_results(text_sql_db, monkeypatch, route):
     rows = retrieval_orchestrator.retrieve_structured(plan)
 
     assert rows == [{"row_type": "query_result", "total_amount": 100.0}]
+
+
+@pytest.mark.parametrize(
+    "hint",
+    [
+        "opportunity_outcome",
+        "opportunity_timeline",
+        "opportunity_amount",
+        "opportunity_stage",
+        "open_pipeline",
+        "opportunities_for_account",
+    ],
+)
+def test_unimplemented_hints_still_use_text_to_sql(text_sql_db, monkeypatch, hint):
+    monkeypatch.setattr(retrieval_orchestrator, "_ENABLE_TEXT_TO_SQL", True)
+    monkeypatch.setattr(sql_store, "get_opportunities_by_filter", lambda **kwargs: [])
+    calls = []
+
+    def fake_text_to_sql(question, account_ids):
+        calls.append((question, account_ids))
+        return [{"count": 7}]
+
+    monkeypatch.setattr(sql_store, "text_to_sql", fake_text_to_sql)
+    plan = QueryPlan(
+        query="How many opportunities are in Negotiation with amount over 100000?",
+        route="structured",
+        account_ids=["ACC-1"],
+        sql_hint=hint,
+    )
+
+    rows = retrieval_orchestrator.retrieve_structured(plan)
+
+    assert rows == [{"row_type": "query_result", "count": 7}]
+    assert calls == [(plan.query, ["ACC-1"])]

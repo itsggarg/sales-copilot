@@ -4,8 +4,8 @@ Run from the project root:
     python scripts/verify_entity_links.py            # rule-based only, no LLM calls
     python scripts/verify_entity_links.py --verbose  # also print every entity
 
-Reads records with ingestion.loaders.load_all, runs
-extract_all -> resolve_entities -> build_entity_index -> link_all and asserts:
+Reads records with ingestion.loaders.load_all + cleaner.clean_all (the production
+path), then runs extract_all -> resolve_entities -> build_entity_index -> link_all and asserts:
   1. every email and meeting gets an account;
   2. the account agrees with an independent check: the outside participants' email domains
      looked up in accounts.csv (skipped where participants span several accounts);
@@ -46,10 +46,11 @@ EXPECTED_EXTERNAL = {
 
 
 def load_records() -> list[RawRecord]:
+    from src.ingestion.cleaner import clean_all
     from src.ingestion.loaders import load_all
 
-    records = load_all(RAW_DIR)
-    print(f"Loaded {len(records)} records with loaders.load_all")
+    records = clean_all(load_all(RAW_DIR))
+    print(f"Loaded and cleaned {len(records)} records with the production ingestion path")
     return records
 
 
@@ -78,7 +79,7 @@ def main() -> int:
 
     accounts_by_domain = {}
     for rec in records:
-        if rec.source_type in ("accounts", "account") and rec.metadata.get("domain"):
+        if rec.source_type in ("crm_account", "accounts", "account") and rec.metadata.get("domain"):
             accounts_by_domain[rec.metadata["domain"].strip().lower()] = rec.metadata["account_id"]
 
     failures: list[str] = []

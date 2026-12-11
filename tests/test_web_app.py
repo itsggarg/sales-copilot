@@ -7,7 +7,7 @@ import pytest
 
 from schemas import AnswerResult
 from src.web.app import create_app
-from src.web.auth import verify_credentials
+from src.web.auth import ensure_credentials, verify_credentials
 from src.web.chat_store import ChatStore
 
 
@@ -19,6 +19,7 @@ def app(tmp_path_factory):
         "SECRET_KEY": "test-secret-key",
         "CHAT_DB_PATH": str(root / "chats.sqlite3"),
         "CREDENTIALS_PATH": str(root / "credentials.json"),
+        "WEB_BOOTSTRAP_PASSWORD": "test-suite-password",
     })
 
 
@@ -37,7 +38,7 @@ def _login(client, user_id, password=None):
         data={
             "csrf_token": token,
             "user_id": user_id,
-            "password": password if password is not None else user_id,
+            "password": password if password is not None else "test-suite-password",
         },
         follow_redirects=True,
     )
@@ -56,6 +57,7 @@ def test_login_checks_stored_password_hashes_and_requires_csrf(app):
     logged_in = _login(client, "alice")
     assert logged_in.status_code == 200
     assert b"Welcome back" not in logged_in.data
+    assert f'maxlength="{app.config["MAX_CHAT_MESSAGE_CHARS"]}"'.encode() in logged_in.data
 
     credentials = json.loads(
         Path(app.config["CREDENTIALS_PATH"]).read_text(encoding="utf-8")
@@ -63,11 +65,33 @@ def test_login_checks_stored_password_hashes_and_requires_csrf(app):
     assert "password_hash" in credentials["alice"]
     assert "alice" not in credentials["alice"]["password_hash"]
     credentials_path = Path(app.config["CREDENTIALS_PATH"])
-    assert verify_credentials("alice", "alice", credentials_path)
+    assert verify_credentials("alice", "test-suite-password", credentials_path)
+    assert not verify_credentials("alice", "alice", credentials_path)
     assert not verify_credentials("bob", "alice", credentials_path)
 
     rejected = client.post("/chat", data={"message": "no csrf"})
     assert rejected.status_code == 400
+
+
+def test_legacy_username_password_is_rotated(tmp_path):
+    import secrets
+    from src.web import auth
+
+    users_path = tmp_path / "users.json"
+    users_path.write_text(json.dumps({"users": [{"user_id": "carol"}]}))
+    credentials_path = tmp_path / "credentials.json"
+    salt = secrets.token_bytes(16)
+    credentials_path.write_text(json.dumps({"users": {"carol": {
+        "algorithm": "pbkdf2_sha256",
+        "iterations": 600000,
+        "salt": salt.hex(),
+        "password_hash": auth._password_hash("carol", salt),
+    }}}))
+
+    ensure_credentials(users_path, credentials_path, "replacement-password")
+
+    assert not verify_credentials("carol", "carol", credentials_path)
+    assert verify_credentials("carol", "replacement-password", credentials_path)
 
 
 def test_parallel_user_sessions_keep_chat_history_isolated(app, monkeypatch):

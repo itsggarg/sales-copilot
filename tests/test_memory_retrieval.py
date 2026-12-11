@@ -6,7 +6,7 @@ def test_relevant_relationship_conflicts_use_display_names(monkeypatch):
     monkeypatch.setattr(
         retrieval_orchestrator.sql_store,
         "get_memory_conflicts",
-        lambda _scope: [{
+        lambda _scope, **_kwargs: [{
             "memory_key": "key",
             "insight_type": "relationship",
             "subject": "CONTACT-1",

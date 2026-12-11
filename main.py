@@ -14,9 +14,18 @@ import sys
 import time
 from pathlib import Path
 
+# Ensure the console can emit Unicode. Windows terminals default to cp1252,
+# which cannot encode characters such as narrow no-break space (\u202f) that
+# model-generated answers may contain.
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import settings
+from config import assert_config_valid
 from src.ingestion import change_detector
 from src.inference.conversation_summarizer import summarize_recent_conversation
 from src.pipelines import query_pipeline, refresh_pipeline
@@ -116,7 +125,10 @@ def _chat_as_user(user_id: str, debug: bool) -> str:
         f"\nChatting as {user.name} ({user.user_id}). "
         "Type :exit to end this chat and select a user, :quit to exit, or :debug to toggle diagnostics."
     )
-    turns: list[dict[str, str]] = []
+    chat_store = ChatStore(Path(settings.CHAT_DB_PATH))
+    conversations = chat_store.list_conversations(user_id)
+    conversation = conversations[0] if conversations else chat_store.create_conversation(user_id)
+    conversation_id = conversation["conversation_id"]
     current_debug = debug
 
     while True:
@@ -143,11 +155,17 @@ def _chat_as_user(user_id: str, debug: bool) -> str:
         if command == ":help":
             print(":exit selects a user after ending this chat; :quit exits; :debug toggles diagnostics.")
             continue
-        summary = (
-            summarize_recent_conversation(turns)
-            if turns and query_references_conversation(question)
-            else ""
+        turns = chat_store.recent_turns(
+            user_id,
+            conversation_id,
+            int(getattr(settings, "CHAT_SUMMARY_TURNS", 5)),
         )
+        summary = ""
+        if turns and query_references_conversation(question):
+            try:
+                summary = summarize_recent_conversation(turns)
+            except Exception as exc:
+                log.warning("Conversation summary skipped (%s): %s", type(exc).__name__, exc)
         result = query_pipeline.answer_query(
             question,
             user_id,
@@ -155,8 +173,9 @@ def _chat_as_user(user_id: str, debug: bool) -> str:
             conversation_summary=summary,
         )
         print_answer(result, debug=current_debug)
-        turns.append({"user": question, "assistant": result.answer})
-        turns = turns[-5:]
+        stored_question = input_guardrails.check_pii(question).sanitized_text
+        chat_store.append_message(user_id, conversation_id, "user", stored_question)
+        chat_store.append_message(user_id, conversation_id, "assistant", result.answer)
 
 
 def cmd_chat(args: argparse.Namespace) -> int:
@@ -204,7 +223,7 @@ def cmd_wipe_chat_history(args: argparse.Namespace) -> int:
     if not args.yes:
         try:
             answer = input(
-                "Delete all saved web conversations and messages for every user? "
+                "Delete all saved CLI and web conversations and messages for every user? "
                 "Sales data, indexes, and credentials will be preserved. [y/N]: "
             ).strip().lower()
         except (EOFError, KeyboardInterrupt):
@@ -321,7 +340,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     w = sub.add_parser(
         "wipe-chat-history",
-        help="Delete saved web chat conversations and messages for all users",
+        help="Delete saved CLI and web chat conversations and messages for all users",
     )
     w.add_argument("--yes", action="store_true", help="Skip the confirmation prompt")
     w.set_defaults(func=cmd_wipe_chat_history)
@@ -351,6 +370,11 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     start = time.time()
+    try:
+        assert_config_valid()
+    except RuntimeError as exc:
+        print(f"Configuration error: {exc}", file=sys.stderr)
+        return 1
     try:
         code = args.func(args)
     except KeyboardInterrupt:

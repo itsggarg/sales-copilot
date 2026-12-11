@@ -19,7 +19,8 @@ def test_prompt_requests_customer_ready_language_and_relevant_follow_up():
     assert '"You could schedule a follow-up"' in system_prompt
 
 
-def test_external_action_claim_is_replaced_with_capability_notice():
+def test_external_action_claim_is_replaced_with_capability_notice(monkeypatch):
+    monkeypatch.setattr(output_guardrails, "get_client", lambda: None)
     answer, flags = output_guardrails.run_output_guardrails(
         "I'll schedule a meeting with the customer and update the CRM record.",
         RetrievedContext(),

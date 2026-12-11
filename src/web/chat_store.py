@@ -99,14 +99,25 @@ class ChatStore:
             ).fetchall()
         return [dict(row) for row in rows]
 
-    def list_messages(self, user_id: str, conversation_id: str) -> list[dict]:
+    def list_messages(
+        self,
+        user_id: str,
+        conversation_id: str,
+        limit: int | None = None,
+    ) -> list[dict]:
+        """List messages oldest-first, optionally keeping only the latest `limit`."""
+        statement = """SELECT role, content, created_at FROM chat_messages
+                       WHERE user_id = ? AND conversation_id = ?"""
+        params: tuple[object, ...] = (user_id, conversation_id)
+        if limit is None:
+            statement += " ORDER BY message_id"
+        else:
+            statement += " ORDER BY message_id DESC LIMIT ?"
+            params += (max(1, int(limit)),)
         with self._connection() as connection:
-            rows = connection.execute(
-                """SELECT role, content, created_at FROM chat_messages
-                   WHERE user_id = ? AND conversation_id = ?
-                   ORDER BY message_id""",
-                (user_id, conversation_id),
-            ).fetchall()
+            rows = connection.execute(statement, params).fetchall()
+        if limit is not None:
+            rows.reverse()
         return [dict(row) for row in rows]
 
     def append_message(self, user_id: str, conversation_id: str, role: str, content: str) -> None:
@@ -156,7 +167,8 @@ class ChatStore:
         return {"conversations": conversation_count, "messages": message_count}
 
     def recent_turns(self, user_id: str, conversation_id: str, limit: int) -> list[dict[str, str]]:
-        messages = self.list_messages(user_id, conversation_id)
+        limit = max(1, int(limit))
+        messages = self.list_messages(user_id, conversation_id, limit=limit * 2)
         turns: list[dict[str, str]] = []
         pending_user: str | None = None
         for message in messages:
@@ -165,4 +177,4 @@ class ChatStore:
             elif pending_user is not None:
                 turns.append({"user": pending_user, "assistant": message["content"]})
                 pending_user = None
-        return turns[-max(1, limit):]
+        return turns[-limit:]

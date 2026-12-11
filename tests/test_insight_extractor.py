@@ -63,6 +63,31 @@ def test_extraction_keeps_only_source_grounded_structured_insights(monkeypatch):
     assert captured["response_schema"]["additionalProperties"] is False
 
 
+def test_multiple_records_share_an_extraction_request(monkeypatch):
+    monkeypatch.setattr(settings, "ENABLE_INSIGHT_EXTRACTION", True)
+    monkeypatch.setattr(settings, "INSIGHT_EXTRACTION_BATCH_SIZE", 8)
+    records = [
+        RawRecord(
+            source_type="email", source_file="emails/a.jsonl",
+            record_id=f"EM-{index}", content="The customer approved the pilot.",
+        )
+        for index in range(3)
+    ]
+    calls = []
+    monkeypatch.setattr(
+        insight_extractor, "chat_json",
+        lambda *_args, **_kwargs: calls.append(True) or {
+            "records": [
+                {"source_id": f"source_{index}", "insights": []}
+                for index in range(len(records))
+            ]
+        },
+    )
+
+    assert insight_extractor.extract_insights(records) == []
+    assert len(calls) == 1
+
+
 def test_invalid_model_json_raises_extraction_specific_error(monkeypatch):
     monkeypatch.setattr(settings, "ENABLE_INSIGHT_EXTRACTION", True)
     record = RawRecord(

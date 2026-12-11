@@ -42,6 +42,25 @@ def test_summarizer_uses_only_the_latest_five_exchanges(monkeypatch):
     assert "answer 5" in exchange_text
 
 
+def test_summarizer_masks_pii_before_provider_call(monkeypatch):
+    captured = {}
+    monkeypatch.setattr(
+        conversation_summarizer, "chat",
+        lambda _role, messages, **_kwargs: captured.update(messages=messages) or "Summary",
+    )
+
+    conversation_summarizer.summarize_recent_conversation([{
+        "user": "Call 123-456-7890 about the Figma opportunity",
+        "assistant": "The contact SSN is 123-45-6789.",
+    }])
+
+    provider_text = captured["messages"][1]["content"]
+    assert "123-456-7890" not in provider_text
+    assert "123-45-6789" not in provider_text
+    assert "[PHONE]" in provider_text
+    assert "[SSN]" in provider_text
+
+
 def test_memory_filter_uses_retrieved_context_and_drops_duplicated_summary_facts(monkeypatch):
     captured = {}
 
@@ -143,6 +162,48 @@ def test_query_pipeline_filters_memory_after_retrieval_before_prompt(monkeypatch
     assert events == ["retrieve", "filter", "prompt"]
 
 
+def test_query_pipeline_answers_when_optional_memory_filter_fails(monkeypatch):
+    user = User("alice", "Alice", "rep", ["ACC-001"])
+    context = RetrievedContext(graph_facts=["Current evidence"])
+    plan = QueryPlan(
+        query="Why did it fail?", route="hybrid", account_ids=["ACC-001"],
+        conversation_summary="Raw history summary",
+    )
+    monkeypatch.setattr(query_pipeline, "ensure_store_ready", lambda: True)
+    monkeypatch.setattr(query_pipeline, "load_user", lambda _user_id: user)
+    monkeypatch.setattr(
+        query_pipeline, "run_input_guardrails",
+        lambda query, _user: GuardrailResult(passed=True, sanitized_text=query),
+    )
+    monkeypatch.setattr(query_pipeline, "build_query_plan", lambda *_args, **_kwargs: plan)
+    monkeypatch.setattr(query_pipeline, "retrieve", lambda _plan: context)
+    monkeypatch.setattr(query_pipeline, "synthesize", lambda retrieved: retrieved)
+    monkeypatch.setattr(
+        query_pipeline, "filter_summary_for_query",
+        lambda *_args: (_ for _ in ()).throw(ValueError("empty summary")),
+    )
+    monkeypatch.setattr(
+        query_pipeline, "build_prompt",
+        lambda _query, prompt_context: [
+            {"role": "user", "content": prompt_context.conversation_summary or "no summary"}
+        ],
+    )
+    monkeypatch.setattr(query_pipeline, "format_sources", lambda _context: [])
+    monkeypatch.setattr(
+        query_pipeline, "generate_structured_answer",
+        lambda messages: StructuredAnswer(answer=messages[0]["content"], status="answered"),
+    )
+    monkeypatch.setattr(
+        query_pipeline, "run_output_guardrails",
+        lambda answer, *_args, **_kwargs: (answer, []),
+    )
+
+    result = query_pipeline.answer_query("Why did it fail?", "alice")
+
+    assert result.answer == "no summary"
+    assert not any(flag.startswith("pipeline_error") for flag in result.guardrail_flags)
+
+
 def test_query_pipeline_does_not_restore_summary_dropped_by_comparison_plan(monkeypatch):
     user = User("carol", "Carol Bennett", "manager", ["*"])
     context = RetrievedContext()
@@ -198,6 +259,26 @@ def test_query_pipeline_does_not_restore_summary_dropped_by_comparison_plan(monk
     assert result.answer == "comparison"
 
 
+def test_relative_that_does_not_trigger_conversation_rescoping():
+    assert not intent_router.query_references_conversation(
+        "Show all opportunities that are in Negotiation"
+    )
+    assert not intent_router.query_references_conversation(
+        "List the deals that closed lost last quarter"
+    )
+    assert intent_router.query_references_conversation("Why did it fail?")
+    assert intent_router.query_references_conversation("What about it?")
+    assert intent_router.query_references_conversation(
+        "Did we close the last deal, and what was the final amount?"
+    )
+    assert intent_router.query_references_conversation(
+        "What happened in the last meeting, and why did the deal fail?"
+    )
+    assert not intent_router.query_references_conversation(
+        "What's the difference between the last 5 closed-won and closed-lost deals?"
+    )
+
+
 def test_follow_up_prompt_includes_summary_and_plan_resolves_its_entity(monkeypatch):
     summary = "The active opportunity is Figma's Enterprise Q4 opportunity."
     assert intent_router.query_references_conversation("What happened next?")
@@ -236,8 +317,52 @@ def test_follow_up_prompt_includes_summary_and_plan_resolves_its_entity(monkeypa
     assert plan.opportunity_ids == ["OPP-001"]
     assert plan.conversation_summary == summary
 
+    last_deal_plan = intent_router.build_query_plan(
+        "Did we close the last deal, and what was the final amount?",
+        User("alice", "Alice", "rep", ["ACC-001"]),
+        conversation_summary=summary,
+    )
+    assert last_deal_plan.account_ids == ["ACC-001"]
+    assert last_deal_plan.opportunity_ids == ["OPP-001"]
+    assert last_deal_plan.conversation_summary == summary
 
-def test_chat_keeps_user_fixed_and_resets_memory_after_exit(monkeypatch):
+
+def test_cli_history_persists_across_restart_and_uses_configured_limit(monkeypatch, tmp_path):
+    import main as main_module
+
+    monkeypatch.setattr(settings, "CHAT_DB_PATH", tmp_path / "cli-chat.sqlite3")
+    monkeypatch.setattr(settings, "CHAT_SUMMARY_TURNS", 6)
+    monkeypatch.setattr(
+        main_module.input_guardrails, "load_user",
+        lambda user_id: User(user_id, "Alice", "rep", ["ACC-001"]),
+    )
+    monkeypatch.setattr(main_module, "print_answer", lambda *_args, **_kwargs: None)
+    monkeypatch.setattr(
+        main_module.query_pipeline, "answer_query",
+        lambda question, _user_id, **_kwargs: AnswerResult(answer=f"answer: {question}"),
+    )
+    inputs = iter([f"question {index}" for index in range(6)] + [":quit"])
+    monkeypatch.setattr("builtins.input", lambda _prompt="": next(inputs))
+    assert main_module._chat_as_user("alice", False) == "quit"
+
+    inputs = iter(["What happened next?", ":quit"])
+    monkeypatch.setattr("builtins.input", lambda _prompt="": next(inputs))
+    summary_sizes = []
+    monkeypatch.setattr(
+        main_module, "summarize_recent_conversation",
+        lambda turns: summary_sizes.append(len(turns)) or "persistent summary",
+    )
+    assert main_module._chat_as_user("alice", False) == "quit"
+
+    assert summary_sizes == [6]
+    store = main_module.ChatStore(tmp_path / "cli-chat.sqlite3")
+    conversations = store.list_conversations("alice")
+    assert len(conversations) == 1
+    assert len(store.list_messages("alice", conversations[0]["conversation_id"])) == 14
+
+
+def test_chat_keeps_user_fixed_and_resets_memory_after_exit(monkeypatch, tmp_path):
+    monkeypatch.setattr(settings, "CHAT_DB_PATH", tmp_path / "cli-chat.sqlite3")
     users = {
         "alice": User("alice", "Alice Rao", "rep", ["ACC-001"]),
         "bob": User("bob", "Bob Lee", "rep", ["ACC-003"]),

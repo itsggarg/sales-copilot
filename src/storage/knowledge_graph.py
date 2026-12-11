@@ -17,6 +17,7 @@ import os
 from pathlib import Path
 import re
 import tempfile
+from functools import lru_cache
 from typing import Any, Optional
 
 import networkx as nx
@@ -31,12 +32,14 @@ logger = get_logger(__name__)
 _G: Optional[nx.MultiDiGraph] = None
 _name_index: Optional[dict] = None
 _load_attempted = False
+_loaded_file_signature: Optional[tuple[int, int]] = None
+_graph_version = 0
 
 _SEARCHABLE_TYPES = ("account", "contact", "opportunity")
 _TYPE_ALIASES = {
     "account": "account", "accounts": "account", "company": "account",
     "contact": "contact", "contacts": "contact", "person": "contact", "people": "contact",
-    "opportunity": "opportunity", "opportunities": "opportunity", "opportunity": "opportunity",
+    "opportunity": "opportunity", "opportunities": "opportunity",
     "email": "email", "emails": "email",
     "meeting": "meeting", "meetings": "meeting",
 }
@@ -54,20 +57,36 @@ def _graph_path() -> Path:
     return Path(raw)
 
 
+def _file_signature() -> Optional[tuple[int, int]]:
+    try:
+        stat = _graph_path().stat()
+    except OSError:
+        return None
+    return stat.st_mtime_ns, stat.st_size
+
+
 def _graph() -> Optional[nx.MultiDiGraph]:
-    """The current graph, loading it from disk on first use."""
+    """The current graph, reloading when another process replaces graph.json."""
     global _load_attempted
-    if _G is None and not _load_attempted:
+    signature = _file_signature()
+    if signature != _loaded_file_signature:
         _load_attempted = True
-        if not load_graph():
-            logger.warning("No knowledge graph at %s; run `python main.py refresh` first.",
-                           _graph_path())
+        if signature is None:
+            if _G is None:
+                logger.warning("No knowledge graph at %s; run `python main.py refresh` first.",
+                               _graph_path())
+            _set_graph(nx.MultiDiGraph())
+        elif not load_graph():
+            logger.warning("Could not load knowledge graph at %s.", _graph_path())
     return _G
 
 
 def _set_graph(g: nx.MultiDiGraph) -> None:
-    global _G, _name_index, _load_attempted
+    global _G, _name_index, _load_attempted, _loaded_file_signature, _graph_version
     _G, _name_index, _load_attempted = g, None, True
+    _loaded_file_signature = _file_signature()
+    _graph_version += 1
+    _find_entities_cached.cache_clear()
 
 
 def _attrs(e: Entity) -> dict:
@@ -246,19 +265,26 @@ def wipe_all() -> None:
 # --------------------------------------------------------------------------- #
 
 def _build_name_index(g: nx.MultiDiGraph) -> dict:
-    """strong: normalized full name/alias -> {ids}; weak: single first/last name -> {ids}."""
+    """Build exact-name and trigram-blocked fuzzy lookup indexes."""
     strong: dict[str, set[str]] = {}
     weak: dict[str, set[str]] = {}
+    fuzzy: dict[int, dict[str, set[str]]] = {}
     for nid, data in g.nodes(data=True):
         if data.get("type") not in _SEARCHABLE_TYPES or _is_internal_node(g, nid):
             continue
-        names = [data.get("name"), *data.get("aliases", [])]
+        names = [data.get("name"), *data.get("aliases", []), nid]
+        if data.get("type") == "account":
+            names.append((data.get("attributes") or {}).get("domain"))
         for raw in names:
             if not raw or "@" in str(raw):
                 continue
             key = normalize_name(raw)
             if len(key) >= 3:
                 strong.setdefault(key, set()).add(nid)
+            if len(key) >= 5:
+                by_length = fuzzy.setdefault(len(key.split()), {})
+                for index in range(len(key) - 2):
+                    by_length.setdefault(key[index:index + 3], set()).add(key)
             if data.get("type") == "contact":
                 parts = key.split()
                 if len(parts) >= 2:
@@ -269,14 +295,14 @@ def _build_name_index(g: nx.MultiDiGraph) -> dict:
     for k in list(weak):
         if k in strong:
             del weak[k]
-    return {"strong": strong, "weak": weak}
+    return {"strong": strong, "weak": weak, "fuzzy": fuzzy}
 
 
 def _index() -> dict:
     global _name_index
     g = _graph()
     if g is None:
-        return {"strong": {}, "weak": {}}
+        return {"strong": {}, "weak": {}, "fuzzy": {}}
     if _name_index is None:
         _name_index = _build_name_index(g)
     return _name_index
@@ -293,10 +319,11 @@ def _capitalised_in(word: str, original: str) -> bool:
         re.search(rf"(?<!\w){re.escape(word.upper())}(?!\w)", original) is not None
 
 
-def find_entities_in_text(text: str) -> list[str]:
-    """Return entity ids of accounts/contacts/opportunities mentioned in `text`.
+def _find_entities_in_text(text: str) -> list[str]:
+    """Uncached entity lookup; use :func:`find_entities_in_text` publicly.
 
-    Matches names and aliases (normalised, then fuzzy) so "Figma" resolves to ACC-001.
+    Matches names, aliases, explicit IDs and account domains (normalised, then fuzzy)
+    so "Figma" resolves to ACC-001.
     Longest/most specific matches win; returns [] if nothing matches.
 
     Order of evidence:
@@ -319,10 +346,12 @@ def find_entities_in_text(text: str) -> list[str]:
     # (start, end, ids, priority) - priority 0 strong, 1 weak, 2 fuzzy
     cands: list[tuple[int, int, set[str], int]] = []
     for key, ids in idx["strong"].items():
+        if key not in norm:
+            continue
         for s, e in _spans(key, norm):
             cands.append((s, e, ids, 0))
     for key, ids in idx["weak"].items():
-        if len(ids) == 1 and _capitalised_in(key, text):
+        if key in norm and len(ids) == 1 and _capitalised_in(key, text):
             for s, e in _spans(key, norm):
                 cands.append((s, e, ids, 1))
 
@@ -336,19 +365,25 @@ def find_entities_in_text(text: str) -> list[str]:
         taken.append((s, e))
         hits.append((s, ids))
 
-    # Fuzzy pass over word n-grams not already covered.
+    # Fuzzy pass: trigram blocking avoids comparing every key with every window.
     words = [(m.start(), m.end(), m.group()) for m in re.finditer(r"\S+", norm)]
-    for key, ids in idx["strong"].items():
-        n = len(key.split())
-        if len(key) < 5:
-            continue
+    for n, trigram_index in idx["fuzzy"].items():
         for i in range(len(words) - n + 1):
             s, e = words[i][0], words[i + n - 1][1]
             if any(s < te and ts < e for ts, te in taken):
                 continue
-            if _ratio(norm[s:e], key) >= FUZZY_THRESHOLD:
-                taken.append((s, e))
-                hits.append((s, ids))
+            window = norm[s:e]
+            trigrams = {window[j:j + 3] for j in range(len(window) - 2)}
+            candidate_keys: set[str] = set()
+            for trigram in trigrams:
+                candidate_keys.update(trigram_index.get(trigram, ()))
+            for key in candidate_keys:
+                # Similar strings cannot differ arbitrarily in length.
+                if abs(len(window) - len(key)) > max(2, len(key) // 5):
+                    continue
+                if _ratio(window, key) >= FUZZY_THRESHOLD:
+                    taken.append((s, e))
+                    hits.append((s, idx["strong"][key]))
 
     hits.sort(key=lambda h: h[0])
     mentioned_accounts = {i for _, ids in hits for i in ids if g.nodes[i].get("type") == "account"}
@@ -366,6 +401,19 @@ def find_entities_in_text(text: str) -> list[str]:
             if i not in out:
                 out.append(i)
     return out
+
+
+@lru_cache(maxsize=512)
+def _find_entities_cached(version: int, text: str) -> tuple[str, ...]:
+    del version  # part of the key: a rebuilt graph must never reuse old matches
+    return tuple(_find_entities_in_text(text))
+
+
+def find_entities_in_text(text: str) -> list[str]:
+    """Return ontology entity IDs mentioned in text, with per-graph-version caching."""
+    if not text or not text.strip() or _graph() is None:
+        return []
+    return list(_find_entities_cached(_graph_version, text))
 
 
 # --------------------------------------------------------------------------- #

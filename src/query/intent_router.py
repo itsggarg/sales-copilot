@@ -211,10 +211,16 @@ _SPLIT_RE = re.compile(
     re.IGNORECASE,
 )
 _HISTORY_REFERENCE_RE = re.compile(
-    r"\b(?:it|its|they|them|their|those|these|that|same|former|latter)\b"
+    # Pronouns need anaphoric question/command shapes. A relative pronoun such
+    # as "that" in "deals that closed lost" is part of the current question.
+    r"^\s*(?:why|how|when|where|who|what)(?:\s+\w+){0,4}\s+"
+    r"(?:it|its|they|them|their|those|these)\b"
+    r"|^\s*(?:show|list|summari[sz]e|tell me about)\s+(?:it|them|those|these)\b"
     r"|\b(?:this\s+(?:deal|opportunity|account|company|customer|one)|"
-    r"what happened next|tell me more|say more|elaborate|go on|continue|"
-    r"anything else|what about|how about)\b"
+    r"(?:same|former|latter)\s+(?:deal|opportunity|account|company|customer|one)|"
+    r"(?:last|latest|most recent)\s+(?:deal|opportunity|account|company|customer|meeting|email)|"
+    r"what happened next|tell me more|say more|elaborate|go on|continue|anything else|"
+    r"(?:what|how) about (?:it|that|them|those|the same))\b"
     r"|^\s*(?:why|then what|what next)\s*[?.!]*$",
     re.IGNORECASE,
 )
