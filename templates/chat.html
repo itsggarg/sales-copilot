@@ -110,6 +110,107 @@
       <p class="composer-caption">Your conversation is saved privately to your account.</p>
     </footer>
   </main>
+
+  <button
+    class="graph-launch"
+    id="knowledge-graph-button"
+    type="button"
+    aria-haspopup="dialog"
+    aria-controls="knowledge-graph-modal"
+    aria-label="Open live knowledge graph"
+    title="Explore the live knowledge graph"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="5" cy="12" r="2.5"></circle>
+      <circle cx="18" cy="5" r="2.5"></circle>
+      <circle cx="18" cy="19" r="2.5"></circle>
+      <path d="m7.3 10.8 8.4-4.6M7.3 13.2l8.4 4.6M18 7.5v9"></path>
+    </svg>
+    <span>Knowledge graph</span>
+  </button>
+
+  <section
+    class="graph-modal"
+    id="knowledge-graph-modal"
+    data-graph-url="{{ url_for('knowledge_graph_data') }}"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="knowledge-graph-title"
+    hidden
+  >
+    <div class="graph-dialog">
+      <header class="graph-header">
+        <div>
+          <p class="eyebrow">YOUR ACCOUNT-SCOPED ONTOLOGY</p>
+          <h2 id="knowledge-graph-title">Live knowledge graph</h2>
+        </div>
+        <div class="graph-header-actions">
+          <span class="graph-live-status" id="graph-live-status" aria-live="off">
+            <span aria-hidden="true"></span> Connecting
+          </span>
+          <button class="graph-close" id="graph-close" type="button" aria-label="Close knowledge graph">×</button>
+        </div>
+      </header>
+
+      <div class="graph-toolbar">
+        <label class="graph-search">
+          <span class="visually-hidden">Search graph nodes</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg>
+          <input id="graph-search" type="search" placeholder="Search accounts, people, opportunities…" autocomplete="off">
+        </label>
+        <div class="graph-filters" aria-label="Show node types">
+          <label style="--node-color: #6658d9"><input type="checkbox" value="account" checked> Accounts</label>
+          <label style="--node-color: #249a73"><input type="checkbox" value="opportunity" checked> Opportunities</label>
+          <label style="--node-color: #3584d8"><input type="checkbox" value="contact" checked> Contacts</label>
+          <label style="--node-color: #db8a28"><input type="checkbox" value="email" checked> Emails</label>
+          <label style="--node-color: #c45891"><input type="checkbox" value="meeting" checked> Meetings</label>
+        </div>
+        <button class="graph-tool-button" id="graph-refresh" type="button" title="Refresh graph now">↻ <span>Refresh</span></button>
+      </div>
+
+      <div class="graph-workspace">
+        <div class="graph-stage" id="graph-stage">
+          <canvas
+            id="graph-canvas"
+            tabindex="0"
+            aria-label="Interactive knowledge graph. Drag to pan, drag a node to move it, scroll to zoom, or search to select a node."
+          >Your browser does not support the canvas element required for the graph.</canvas>
+          <div class="graph-empty" id="graph-empty" hidden></div>
+          <div class="graph-tooltip" id="graph-tooltip" hidden></div>
+          <div class="graph-zoom-controls" aria-label="Graph zoom controls">
+            <button id="graph-zoom-in" type="button" aria-label="Zoom in">+</button>
+            <button id="graph-zoom-out" type="button" aria-label="Zoom out">−</button>
+            <button id="graph-fit" type="button" aria-label="Fit graph to view" title="Fit graph to view">⌂</button>
+          </div>
+          <p class="graph-canvas-help">Drag to pan · Scroll to zoom · Select a node for details</p>
+        </div>
+
+        <aside class="graph-details" aria-label="Selected node details">
+          <div id="graph-details-empty" class="graph-details-empty">
+            <span aria-hidden="true">⌁</span>
+            <h3>Explore your sales network</h3>
+            <p>Select a node to inspect its properties and direct relationships.</p>
+          </div>
+          <div id="graph-details-content" hidden>
+            <span class="graph-detail-type" id="graph-detail-type"></span>
+            <h3 id="graph-detail-name" tabindex="-1"></h3>
+            <code id="graph-detail-id"></code>
+            <dl id="graph-detail-attributes"></dl>
+            <h4>Direct relationships <span id="graph-relationship-count"></span></h4>
+            <div class="graph-relationships" id="graph-relationships"></div>
+          </div>
+        </aside>
+      </div>
+
+      <p class="visually-hidden" id="graph-announcement" aria-live="polite"></p>
+      <footer class="graph-footer">
+        <span id="graph-stats">Loading graph…</span>
+        <span class="graph-live-note"><span aria-hidden="true"></span> Updates automatically every 5 seconds</span>
+      </footer>
+    </div>
+  </section>
+
   <script src="{{ url_for('static', filename='chat.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='knowledge-graph.js') }}" defer></script>
 </body>
 </html>

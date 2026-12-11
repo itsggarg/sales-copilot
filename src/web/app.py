@@ -1,7 +1,9 @@
 """Flask routes for authenticated, persistent, user-isolated chat sessions."""
 from __future__ import annotations
 
+import hashlib
 import hmac
+import json
 import logging
 from pathlib import Path
 import secrets
@@ -15,6 +17,7 @@ from src.inference.conversation_summarizer import summarize_recent_conversation
 from src.pipelines import query_pipeline
 from src.query.input_guardrails import check_pii, load_user
 from src.query.intent_router import query_references_conversation
+from src.storage import knowledge_graph
 from src.web.auth import ensure_credentials, verify_credentials
 from src.web.chat_store import ChatStore
 
@@ -100,11 +103,15 @@ def create_app(test_config: dict | None = None) -> Flask:
 
         user_id = session.get("user_id")
         if not user_id:
+            if request.endpoint == "knowledge_graph_data":
+                return jsonify(error="Authentication required.", login_url=url_for("login")), 401
             return redirect(url_for("login"))
         try:
             g.current_user = load_user(user_id)
         except (KeyError, ValueError, FileNotFoundError):
             session.clear()
+            if request.endpoint == "knowledge_graph_data":
+                return jsonify(error="Authentication required.", login_url=url_for("login")), 401
             return redirect(url_for("login"))
         return None
 
@@ -183,6 +190,21 @@ def create_app(test_config: dict | None = None) -> Flask:
         conversation = chat_store.create_conversation(g.current_user.user_id)
         session["conversation_id"] = conversation["conversation_id"]
         return redirect(url_for("index"))
+
+    @app.get("/api/knowledge-graph")
+    def knowledge_graph_data():
+        account_scope = list(g.current_user.allowed_account_ids or [])
+        payload = knowledge_graph.get_visualization(account_scope)
+        payload["account_count"] = sum(node["type"] == "account" for node in payload["nodes"])
+        payload["version"] = hashlib.sha256(
+            json.dumps(payload, sort_keys=True, separators=(",", ":"), default=str).encode("utf-8")
+        ).hexdigest()
+        response = jsonify(payload)
+        response.set_etag(f"{g.current_user.user_id}:{payload['version']}")
+        response.cache_control.private = True
+        response.cache_control.no_cache = True
+        response.vary.add("Cookie")
+        return response.make_conditional(request)
 
     @app.post("/chat")
     def send_message():

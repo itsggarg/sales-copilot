@@ -44,6 +44,16 @@ _TYPE_ALIASES = {
     "meeting": "meeting", "meetings": "meeting",
 }
 _MAX_NEIGHBORHOOD_NODES = int(getattr(settings, "GRAPH_MAX_NODES", 200))
+_VISUALIZATION_ATTRIBUTES = {
+    "account": ("domain", "industry", "owner_user_id"),
+    "contact": ("email", "domain", "title", "account_id", "is_primary"),
+    "opportunity": (
+        "account_id", "stage", "amount", "currency", "loss_reason",
+        "created_date", "close_date", "last_modified",
+    ),
+    "email": ("sent_at", "from_email"),
+    "meeting": ("start_time", "end_time", "source_tool"),
+}
 
 
 # --------------------------------------------------------------------------- #
@@ -436,6 +446,117 @@ def get_neighborhood(entity_id: str, depth: int = 2) -> dict:
     edges = [{"from_id": u, "to_id": v, "relation_type": k}
              for u, v, k in g.edges(keys=True) if u in keep and v in keep]
     return {"nodes": [_node_dict(g, n) for n in nodes], "edges": edges}
+
+
+def get_visualization(allowed_account_ids: list[str]) -> dict[str, Any]:
+    """Return a display-safe graph limited to a user's allowed accounts.
+
+    Communications must resolve to an allowed account or opportunity. Contacts
+    are leaves during restricted traversal, so a shared participant cannot become
+    a bridge to communications owned only by a denied account. Raw bookkeeping
+    attributes are never exposed by this display endpoint.
+    """
+    g = _graph()
+    if g is None:
+        return {"nodes": [], "edges": [], "built_at": None, "version": "empty"}
+
+    unrestricted = "*" in (allowed_account_ids or [])
+    if unrestricted:
+        keep = set(g.nodes)
+    else:
+        allowed = {str(account_id) for account_id in (allowed_account_ids or [])}
+
+        def account_owners(node: str) -> set[str]:
+            """Resolve ownership without treating mentions/participants as ownership."""
+            data = g.nodes[node]
+            attributes = data.get("attributes") or {}
+            explicit_account = attributes.get("account_id")
+            if explicit_account:
+                return {str(explicit_account)}
+            opportunity_id = attributes.get("opportunity_id")
+            if opportunity_id in g:
+                opportunity_account = (g.nodes[opportunity_id].get("attributes") or {}).get("account_id")
+                if opportunity_account:
+                    return {str(opportunity_account)}
+
+            owners: set[str] = set()
+            for source, _target, relation in g.in_edges(node, keys=True):
+                if relation not in {"about", "belongs_to", "works_at"}:
+                    continue
+                if g.nodes[source].get("type") == "account":
+                    owners.add(source)
+                elif g.nodes[source].get("type") == "opportunity":
+                    account_id = (g.nodes[source].get("attributes") or {}).get("account_id")
+                    if account_id:
+                        owners.add(str(account_id))
+            for source, target, relation in g.out_edges(node, keys=True):
+                if relation not in {"about", "belongs_to", "works_at"}:
+                    continue
+                if g.nodes[target].get("type") == "account":
+                    owners.add(target)
+                elif g.nodes[target].get("type") == "opportunity":
+                    account_id = (g.nodes[target].get("attributes") or {}).get("account_id")
+                    if account_id:
+                        owners.add(str(account_id))
+            return owners
+
+        keep = {node for node in allowed if node in g and g.nodes[node].get("type") == "account"}
+        frontier = set(keep)
+        for depth in range(2):
+            next_frontier: set[str] = set()
+            for node in frontier:
+                node_type = g.nodes[node].get("type")
+                if _is_internal_node(g, node) or (depth > 0 and node_type == "contact"):
+                    continue
+                neighbors = set(g.successors(node)) | set(g.predecessors(node))
+                for neighbor in sorted(neighbors - keep):
+                    data = g.nodes[neighbor]
+                    node_type = data.get("type")
+                    if node_type == "account":
+                        continue
+                    owners = account_owners(neighbor)
+                    if owners:
+                        if not owners.intersection(allowed):
+                            continue
+                    elif node_type in {"email", "meeting"}:
+                        # Participant links alone do not establish communication ownership.
+                        continue
+                    elif node_type != "contact":
+                        continue
+                    next_frontier.add(neighbor)
+            keep.update(next_frontier)
+            frontier = next_frontier
+            if not frontier:
+                break
+
+    order = {"account": 0, "opportunity": 1, "contact": 2, "meeting": 3, "email": 4}
+    nodes = sorted(keep, key=lambda node: (order.get(g.nodes[node].get("type"), 9), node))
+    edges = [
+        {"source": source, "target": target, "relation": relation}
+        for source, target, relation in g.edges(keys=True)
+        if source in keep and target in keep
+    ]
+    signature = _file_signature()
+    version = f"{signature[0]}-{signature[1]}" if signature else "memory"
+    return {
+        "nodes": [
+            {
+                "id": node,
+                "type": g.nodes[node].get("type") or "entity",
+                "name": g.nodes[node].get("name") or node,
+                "aliases": list(g.nodes[node].get("aliases", [])),
+                "attributes": {
+                    key: value
+                    for key in _VISUALIZATION_ATTRIBUTES.get(g.nodes[node].get("type"), ())
+                    if (value := (g.nodes[node].get("attributes") or {}).get(key)) is not None
+                },
+            }
+            for node in nodes
+        ],
+        "edges": edges,
+        "built_at": g.graph.get("built_at"),
+        "version": version,
+    }
 
 
 def get_related_ids(entity_id: str, entity_type: str) -> list[str]:

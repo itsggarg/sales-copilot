@@ -4,6 +4,8 @@ Sales Copilot is a local-first, ontology-aware sales question-answering applicat
 
 The application is a **modular monolith**. SQLite, ChromaDB, the NetworkX graph, chat history, credentials, and generated indexes remain on the local machine. By default, language-model and System‑1 decision requests use cloud providers; embeddings run locally after the initial model download.
 
+**Documentation:** [End-user guide](HowToUse.md) · [Detailed architecture and ASCII wireframes](architecture.md)
+
 > **Security and scope notice**
 >
 > This repository is a local prototype, not a production identity or multi-tenant security boundary. The web server uses Flask's development server and binds to `127.0.0.1` by default. Do not expose it publicly, use it with unapproved customer data, or treat the CLI's `--user` option as authentication. The assistant answers sales-workspace questions only; it does not send email, schedule meetings, modify CRM records, or perform other external actions.
@@ -99,12 +101,15 @@ The application is a **modular monolith**. SQLite, ChromaDB, the NetworkX graph,
 - Interactive CLI chat with persistent per-user history across restarts.
 - Flask login with CSRF protection, isolated browser sessions, and per-user conversations.
 - Persistent sidebar conversation history, new-chat creation, Markdown-formatted answers, and responsive chat behavior.
+- A bottom-left **Knowledge graph** button opens an interactive, account-scoped canvas with search, node-type filters, node details, drag/pan/zoom controls, and automatic updates every five seconds while open.
 - Bounded recent-turn retrieval and page rendering for long conversations.
 - A shared `wipe-chat-history` command for deleting both CLI and web conversations.
 
 ---
 
 ## Architecture and request flow
+
+See [architecture.md](architecture.md) for the detailed component model, persistence design, security boundaries, graph-visualization flow, and ASCII wireframes.
 
 ### Components
 
@@ -121,7 +126,7 @@ The application is a **modular monolith**. SQLite, ChromaDB, the NetworkX graph,
 | `src/inference/` | Answer generation, conversation summaries, and output guardrails |
 | `src/llm/` | OpenAI-compatible chat client, retries, embeddings, and Decisions API client |
 | `src/pipelines/` | End-to-end refresh and query orchestration |
-| `src/web/` | Authentication, Flask routes, chat persistence, and raw-file watching |
+| `src/web/` | Authentication, Flask routes, chat persistence, scoped knowledge-graph API, and raw-file watching |
 
 ### Refresh flow
 
@@ -616,6 +621,22 @@ Until initial indexing completes, queries can return a store-not-ready response.
 - Persistent sessions using a configured or generated Flask secret.
 - Bounded rendering of the latest messages, controlled by `CHAT_PAGE_MESSAGE_LIMIT`.
 - Account-scoped retrieval and output checks identical to the CLI pipeline.
+- A live knowledge-graph dialog with no external frontend or CDN dependency.
+
+### Interactive knowledge graph
+
+Select **Knowledge graph** at the bottom left of the chat page. The dialog displays accounts, opportunities, contacts, emails, meetings, and their typed relationships for the signed-in user's allowed account scope.
+
+- Click a node for properties and direct relationships; click a listed relationship to follow it.
+- Drag nodes to reposition them, drag empty space to pan, and use the wheel or buttons to zoom.
+- Search by name, alias, or ID; press Enter to center the first match.
+- Toggle node types with the filter checkboxes and use the fit button to reset the viewport.
+- Use **Refresh** for an immediate update, or leave the dialog open for automatic five-second checks.
+- Press Escape, click outside the dialog, or use the close button to return to chat.
+
+The browser calls authenticated `GET /api/knowledge-graph` only while the dialog is open. Responses use private caching, user-and-scoped-content ETags, and cookie variation. On the server, restricted graph traversal cannot cross denied accounts, explicitly denied account-owned nodes, contacts, or internal-user nodes; communications require allowed ownership evidence, and node attributes use a display-safe allowlist. The graph reloads after the existing raw-file watcher (or a CLI refresh) replaces `data/store/graph.json`. This is near-real-time file-backed polling, not a WebSocket or live CRM connection.
+
+See the [knowledge-graph user guide](HowToUse.md#3-explore-the-live-knowledge-graph) and [graph architecture](architecture.md#6-knowledge-graph-architecture) for details.
 
 ### Server settings
 
@@ -1020,6 +1041,9 @@ The default embedding model can normally download anonymously. Check network acc
 ```text
 .
 ├── .env.example             Safe environment template; copy to .env
+├── README.md                Feature, setup, configuration, and operations reference
+├── HowToUse.md              End-user chat, graph, CLI, and troubleshooting guide
+├── architecture.md          Detailed architecture and ASCII UI wireframes
 ├── config.py                Canonical application and model configuration
 ├── settings.py              Compatibility settings export
 ├── llm_config.py            Compatibility model export
@@ -1044,8 +1068,8 @@ The default embedding model can normally download anonymously. Check network acc
 │   ├── pipelines/           Query and refresh orchestration
 │   ├── web/                 Auth, routes, chat store, auto-refresh
 │   └── utils/               Shared logging
-├── static/                  Chat JavaScript and CSS
-├── templates/               Login and chat pages
+├── static/                  Chat/graph JavaScript and responsive CSS
+├── templates/               Login, chat, and knowledge-graph dialog pages
 └── tests/                   Unit and opt-in integration tests
 ```
 

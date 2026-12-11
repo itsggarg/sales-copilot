@@ -1,6 +1,7 @@
 import json
 import re
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -182,6 +183,68 @@ def test_chat_json_response_renders_safe_markdown(app, monkeypatch):
     page = client.get("/").data.decode()
     assert "<table>" in page
     assert "&lt;script&gt;" in page
+
+
+def test_knowledge_graph_endpoint_is_authenticated_scoped_and_revalidatable(app, monkeypatch):
+    from src.web import app as web_module
+
+    calls = []
+
+    def fake_visualization(allowed_account_ids):
+        calls.append(allowed_account_ids)
+        return {
+            "nodes": [
+                {
+                    "id": account_id,
+                    "type": "account",
+                    "name": account_id,
+                    "aliases": [],
+                    "attributes": {},
+                }
+                for account_id in allowed_account_ids
+            ],
+            "edges": [],
+            "built_at": "2026-01-01T00:00:00+00:00",
+            "version": "123-456",
+        }
+
+    monkeypatch.setattr(web_module.knowledge_graph, "get_visualization", fake_visualization)
+    client = app.test_client()
+    unauthenticated = client.get("/api/knowledge-graph")
+    assert unauthenticated.status_code == 401
+    assert unauthenticated.get_json()["login_url"] == "/login"
+    assert _login(client, "alice").status_code == 200
+    page = client.get("/").data
+    assert b'id="knowledge-graph-button"' in page
+    assert b'id="knowledge-graph-modal"' in page
+    assert b"knowledge-graph.js" in page
+
+    response = client.get("/api/knowledge-graph")
+    assert response.status_code == 200
+    assert response.get_json()["account_count"] == 2
+    assert response.cache_control.private
+    assert response.cache_control.no_cache
+    assert calls == [["ACC-001", "ACC-002"]]
+    not_modified = client.get(
+        "/api/knowledge-graph",
+        headers={"If-None-Match": response.headers["ETag"]},
+    )
+    assert not_modified.status_code == 304
+
+    load_configured_user = web_module.load_user
+    monkeypatch.setattr(
+        web_module,
+        "load_user",
+        lambda user_id: replace(load_configured_user(user_id), allowed_account_ids=["ACC-001"]),
+    )
+    changed_scope = client.get(
+        "/api/knowledge-graph",
+        headers={"If-None-Match": response.headers["ETag"]},
+    )
+    assert changed_scope.status_code == 200
+    assert changed_scope.get_json()["version"] != response.get_json()["version"]
+    assert len(changed_scope.get_json()["nodes"]) == 1
+    assert calls[-1] == ["ACC-001"]
 
 
 def test_chat_store_handles_parallel_writes_without_crossing_users(tmp_path):
